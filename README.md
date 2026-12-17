@@ -72,16 +72,22 @@ In **Supabase Dashboard → Authentication → URL Configuration**:
 - **Site URL**: `http://localhost:3000` (update to your deployed frontend URL in production)
 - **Redirect URLs**: Add `http://localhost:3000/auth/callback` and `https://your-frontend.vercel.app/auth/callback`
 
-### 5. Start Local Servers
+### 5. Start Local Servers (Single Command)
 
-Run in two terminals:
+From the repository root, start both `backend` (`http://localhost:3001`) and `frontend` (`http://localhost:3000`) together:
+
+```bash
+npm run dev
+```
+
+Or run them individually in two terminals:
 
 ```bash
 # Terminal 1 — Backend API (http://localhost:3001)
-cd backend && npm run dev
+npm run dev:backend
 
 # Terminal 2 — Frontend App (http://localhost:3000)
-cd frontend && npm run dev
+npm run dev:frontend
 ```
 
 ---
