@@ -64,7 +64,7 @@ describe('useTemplateCatalog', () => {
     });
 
     expect(mockPush).toHaveBeenCalledWith(
-      '/login?next=%2Ftemplates%3Fselect%3Droyal-heritage'
+      '/login?next=%2Fstart%3Ftemplate%3Droyal-heritage'
     );
     expect(mockCreateDraftInvitation).not.toHaveBeenCalled();
   });

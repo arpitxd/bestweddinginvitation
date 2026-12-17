@@ -8,10 +8,13 @@ describe('BuilderStepNav molecule', () => {
     render(<BuilderStepNav activeStep={1} onSelectStep={onSelectStep} />);
 
     expect(
-      screen.getByRole('button', { name: '1. Template & Slug' })
+      screen.getByRole('button', { name: '1. Couple & Photos' })
     ).toHaveAttribute('aria-current', 'step');
 
-    fireEvent.click(screen.getByRole('button', { name: '3. Events' }));
-    expect(onSelectStep).toHaveBeenCalledWith(3);
+    fireEvent.click(screen.getByRole('button', { name: '2. Events' }));
+    expect(onSelectStep).toHaveBeenCalledWith(2);
+
+    fireEvent.click(screen.getByRole('button', { name: '5. Link & Branding' }));
+    expect(onSelectStep).toHaveBeenCalledWith(5);
   });
 });

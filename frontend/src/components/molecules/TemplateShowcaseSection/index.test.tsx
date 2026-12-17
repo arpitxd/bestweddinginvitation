@@ -26,6 +26,19 @@ describe('TemplateShowcaseSection molecule', () => {
       '/demo/royal-heritage?to=Rahul%20Sharma'
     );
 
+    const useTemplateLinks = screen.getAllByRole('link', {
+      name: /Use Template/i,
+    });
+    expect(useTemplateLinks).toHaveLength(6);
+    expect(useTemplateLinks[0]).toHaveAttribute(
+      'href',
+      '/start?template=royal-heritage'
+    );
+    expect(useTemplateLinks[4]).toHaveAttribute(
+      'href',
+      '/start?template=coastal-breeze'
+    );
+
     expect(
       screen.getByRole('link', { name: /Browse All Templates/i })
     ).toHaveAttribute('href', '/templates');

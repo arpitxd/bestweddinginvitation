@@ -8,6 +8,7 @@ import type { LandingFaqFooterProps } from './types';
 export function LandingFaqFooter({
   faqs,
   openFaqIndex,
+  isAuthenticated = false,
   onToggleFaq,
 }: LandingFaqFooterProps) {
   return (
@@ -67,9 +68,15 @@ export function LandingFaqFooter({
             <Link href="/demo/temple-lotus" className="hover:text-[#26141d]">
               Temple Lotus Demo
             </Link>
-            <Link href="/login" className="hover:text-[#26141d]">
-              Sign In
-            </Link>
+            {isAuthenticated ? (
+              <Link href="/dashboard" className="hover:text-[#26141d]">
+                My Dashboard
+              </Link>
+            ) : (
+              <Link href="/login" className="hover:text-[#26141d]">
+                Sign In
+              </Link>
+            )}
           </div>
         </div>
       </footer>

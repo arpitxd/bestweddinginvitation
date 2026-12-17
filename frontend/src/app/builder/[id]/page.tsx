@@ -2,10 +2,11 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import { BuilderLoadingSkeleton } from '@/components/molecules/BuilderLoadingSkeleton';
 import { loadBuilderBundle } from '@/lib/builder/builderService';
+import { BRAND } from '@/lib/brand';
 import { isSupabaseConfigured } from '@/lib/env';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { BRAND } from '@/lib/brand';
 import { BuilderView } from './BuilderView';
 
 export const metadata: Metadata = {
@@ -29,15 +30,20 @@ async function BuilderContent({
     createServerSupabaseClient(),
   ]);
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [
+    {
+      data: { user },
+    },
+    bundle,
+  ] = await Promise.all([
+    supabase.auth.getUser(),
+    loadBuilderBundle(supabase, id),
+  ]);
 
   if (!user) {
     redirect(`/login?next=${encodeURIComponent(`/builder/${id}`)}`);
   }
 
-  const bundle = await loadBuilderBundle(supabase, id);
   if (!bundle) {
     notFound();
   }
@@ -58,13 +64,7 @@ export default function BuilderPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center text-sm text-[#6b5a62]">
-          Loading invitation builder...
-        </div>
-      }
-    >
+    <Suspense fallback={<BuilderLoadingSkeleton />}>
       <BuilderContent params={params} />
     </Suspense>
   );

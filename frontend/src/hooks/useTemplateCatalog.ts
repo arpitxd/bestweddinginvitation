@@ -93,8 +93,8 @@ export function useTemplateCatalog({
       setActionError(null);
 
       if (!isAuthenticated || !activeWorkspace) {
-        const returnPath = `/templates?select=${encodeURIComponent(templateId)}`;
-        router.push(`/login?next=${encodeURIComponent(returnPath)}`);
+        const startPath = `/start?template=${encodeURIComponent(templateId)}`;
+        router.push(`/login?next=${encodeURIComponent(startPath)}`);
         return;
       }
 

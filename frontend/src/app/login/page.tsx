@@ -1,10 +1,57 @@
 import { Suspense } from 'react';
+import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
+import { sanitizeRedirectPath } from '@/lib/auth/validation';
 import { isSupabaseConfigured } from '@/lib/env';
+import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { LoginView } from './LoginView';
 
-export default function LoginPage() {
-  const configured = isSupabaseConfigured();
+function readSingleParam(
+  value: string | string[] | undefined
+): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
 
+async function LoginContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  await connection();
+  const configured = isSupabaseConfigured();
+  const rawParams = await searchParams;
+  const errorParam = readSingleParam(rawParams.error);
+  const nextPath = sanitizeRedirectPath(
+    readSingleParam(rawParams.next) ?? null,
+    '/dashboard'
+  );
+
+  let isAlreadyAuthenticated = false;
+
+  if (configured && !errorParam) {
+    try {
+      const supabase = await createServerSupabaseClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      isAlreadyAuthenticated = Boolean(user);
+    } catch {
+      isAlreadyAuthenticated = false;
+    }
+  }
+
+  if (isAlreadyAuthenticated) {
+    redirect(nextPath);
+  }
+
+  return <LoginView isConfigured={configured} />;
+}
+
+export default function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
   return (
     <main className="flex min-h-screen items-center justify-center px-4 py-12">
       <Suspense
@@ -14,7 +61,7 @@ export default function LoginPage() {
           </div>
         }
       >
-        <LoginView isConfigured={configured} />
+        <LoginContent searchParams={searchParams} />
       </Suspense>
     </main>
   );

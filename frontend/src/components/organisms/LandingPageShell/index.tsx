@@ -22,6 +22,10 @@ export function LandingPageShell({
   pricingAudience,
   openFaqIndex,
   mobileMenuOpen,
+  isAuthenticated = false,
+  userDisplayName = null,
+  isSigningOut = false,
+  onSignOut,
   onGuestPreviewNameChange,
   onSelectDemoTemplate,
   onSelectPricingAudience,
@@ -33,6 +37,10 @@ export function LandingPageShell({
     <div className="ui-landing-page">
       <LandingNavbar
         mobileMenuOpen={mobileMenuOpen}
+        isAuthenticated={isAuthenticated}
+        userDisplayName={userDisplayName}
+        isSigningOut={isSigningOut}
+        onSignOut={onSignOut}
         onToggleMobileMenu={onToggleMobileMenu}
         onCloseMobileMenu={onCloseMobileMenu}
       />
@@ -64,6 +72,7 @@ export function LandingPageShell({
       <LandingFaqFooter
         faqs={LANDING_FAQS}
         openFaqIndex={openFaqIndex}
+        isAuthenticated={isAuthenticated}
         onToggleFaq={onToggleFaq}
       />
     </div>

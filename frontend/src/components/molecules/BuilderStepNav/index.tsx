@@ -4,11 +4,11 @@ import type { BuilderStep } from '@/hooks/useInvitationBuilder';
 import type { BuilderStepNavProps } from './types';
 
 const STEPS: Array<{ step: BuilderStep; label: string }> = [
-  { step: 1, label: '1. Template & Slug' },
-  { step: 2, label: '2. Couple & Photos' },
-  { step: 3, label: '3. Events' },
-  { step: 4, label: '4. Story & Gallery' },
-  { step: 5, label: '5. Venue & Audio' },
+  { step: 1, label: '1. Couple & Photos' },
+  { step: 2, label: '2. Events' },
+  { step: 3, label: '3. Story & Gallery' },
+  { step: 4, label: '4. Venue & Audio' },
+  { step: 5, label: '5. Link & Branding' },
 ];
 
 export function BuilderStepNav({

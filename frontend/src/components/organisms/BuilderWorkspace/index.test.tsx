@@ -5,7 +5,7 @@ import type { Workspace } from '@/types/invitation';
 import { BuilderWorkspace } from './index';
 
 describe('BuilderWorkspace organism', () => {
-  it('renders wizard steps, live preview, and updates couple name live', () => {
+  it('opens directly on Step 1 (Couple & Photos) without an upfront template grid and advances smoothly', () => {
     const { invitation, events } = getDemoInvitationBundle('royal-heritage');
     const workspace: Workspace = {
       id: 'ws-1',
@@ -21,18 +21,19 @@ describe('BuilderWorkspace organism', () => {
     const onUpdateFamilies = vi.fn();
     const onSaveNow = vi.fn();
     const onSelectStep = vi.fn();
+    const onSelectTemplate = vi.fn();
 
     render(
       <BuilderWorkspace
         invitation={invitation}
         workspace={workspace}
-        step={2}
+        step={1}
         previewDevice="mobile"
         slug={invitation.slug}
         slugStatus="available"
         templateId={invitation.template_id}
         isWhitelabel
-        content={invitation.content_json}
+        content={{ ...invitation.content_json, slugLocked: false }}
         events={events}
         saveStatus="saved"
         saveError={null}
@@ -41,7 +42,7 @@ describe('BuilderWorkspace organism', () => {
         copiedPreview={false}
         onSelectStep={onSelectStep}
         onChangeDevice={vi.fn()}
-        onSelectTemplate={vi.fn()}
+        onSelectTemplate={onSelectTemplate}
         onSlugChange={vi.fn()}
         onSaveNow={onSaveNow}
         onCopyPreviewLink={vi.fn()}
@@ -66,6 +67,8 @@ describe('BuilderWorkspace organism', () => {
     );
 
     expect(screen.getByText('All changes saved')).toBeInTheDocument();
+    expect(screen.getByText('Royal Heritage · ₹2,999')).toBeInTheDocument();
+    expect(screen.queryByText('Coastal Breeze')).not.toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 1,
@@ -93,14 +96,22 @@ describe('BuilderWorkspace organism', () => {
     fireEvent.click(
       screen.getByRole('button', { name: /Save & Continue to Events/i })
     );
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(onSaveNow).toHaveBeenCalledTimes(2);
-    expect(onSelectStep).toHaveBeenCalledWith(3);
+    expect(onSelectStep).toHaveBeenCalledWith(2);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-    expect(onSelectStep).toHaveBeenCalledWith(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Change' }));
+    const switcherDialog = screen.getByRole('dialog', {
+      name: 'Switch Template',
+    });
+    fireEvent.click(
+      within(switcherDialog).getByRole('button', { name: /Coastal Breeze/i })
+    );
+    expect(onSelectTemplate).toHaveBeenCalledWith('coastal-breeze');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('requires confirmation before locking slug on Step 1 and disables slug editing once locked', () => {
+  it('manages Custom Invitation URL Slug locking and publish confirmation on Step 5 (Link & Branding)', () => {
     const { invitation, events } = getDemoInvitationBundle('royal-heritage');
     const workspace: Workspace = {
       id: 'ws-1',
@@ -114,12 +125,13 @@ describe('BuilderWorkspace organism', () => {
 
     const onSelectStep = vi.fn();
     const onConfirmSlugLock = vi.fn();
+    const onPublishClick = vi.fn();
 
     const { rerender } = render(
       <BuilderWorkspace
         invitation={{ ...invitation, status: 'draft' }}
         workspace={workspace}
-        step={1}
+        step={5}
         previewDevice="mobile"
         slug="meera-weds-aarav"
         slugStatus="available"
@@ -139,7 +151,7 @@ describe('BuilderWorkspace organism', () => {
         onSaveNow={vi.fn()}
         onConfirmSlugLock={onConfirmSlugLock}
         onCopyPreviewLink={vi.fn()}
-        onPublishClick={vi.fn()}
+        onPublishClick={onPublishClick}
         onUpdateCouple={vi.fn()}
         onUpdatePrimaryDate={vi.fn()}
         onUpdateStory={vi.fn()}
@@ -162,7 +174,7 @@ describe('BuilderWorkspace organism', () => {
     expect(slugInput).toBeEnabled();
 
     fireEvent.click(
-      screen.getByRole('button', { name: /Save & Continue to Couple & Photos/i })
+      screen.getByRole('button', { name: /Publish Invitation/i })
     );
 
     const dialog = screen.getByRole('dialog');
@@ -172,19 +184,19 @@ describe('BuilderWorkspace organism', () => {
     expect(
       within(dialog).getByText(/cannot be changed later/i)
     ).toBeInTheDocument();
-    expect(onSelectStep).not.toHaveBeenCalled();
+    expect(onPublishClick).not.toHaveBeenCalled();
 
     fireEvent.click(
       within(dialog).getByRole('button', { name: /Confirm & Continue/i })
     );
     expect(onConfirmSlugLock).toHaveBeenCalledTimes(1);
-    expect(onSelectStep).toHaveBeenCalledWith(2);
+    expect(onPublishClick).toHaveBeenCalledTimes(1);
 
     rerender(
       <BuilderWorkspace
         invitation={{ ...invitation, status: 'draft' }}
         workspace={workspace}
-        step={1}
+        step={5}
         previewDevice="mobile"
         slug="meera-weds-aarav"
         slugStatus="available"
@@ -204,7 +216,7 @@ describe('BuilderWorkspace organism', () => {
         onSaveNow={vi.fn()}
         onConfirmSlugLock={onConfirmSlugLock}
         onCopyPreviewLink={vi.fn()}
-        onPublishClick={vi.fn()}
+        onPublishClick={onPublishClick}
         onUpdateCouple={vi.fn()}
         onUpdatePrimaryDate={vi.fn()}
         onUpdateStory={vi.fn()}
@@ -225,5 +237,8 @@ describe('BuilderWorkspace organism', () => {
 
     expect(screen.getByLabelText('Custom Invitation URL Slug')).toBeDisabled();
     expect(screen.getByText('Locked')).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /Confirm & Lock URL Slug/i })
+    ).not.toBeInTheDocument();
   });
 });

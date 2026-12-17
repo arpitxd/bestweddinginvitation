@@ -71,7 +71,7 @@ export function TemplateShowcaseSection({
                   </Link>
 
                   <Link
-                    href={`/templates?select=${encodeURIComponent(item.id)}`}
+                    href={`/start?template=${encodeURIComponent(item.id)}`}
                     className="inline-flex h-10 flex-[1.15] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#2f1422] px-3 text-[13px] font-semibold text-[#fbf7f0] hover:bg-[#411d30]"
                   >
                     <span>Use Template</span>

@@ -8,6 +8,10 @@ export interface LandingPageShellProps {
   pricingAudience: PricingAudienceFilter;
   openFaqIndex: number | null;
   mobileMenuOpen: boolean;
+  isAuthenticated?: boolean;
+  userDisplayName?: string | null;
+  isSigningOut?: boolean;
+  onSignOut?: () => void;
   onGuestPreviewNameChange: (name: string) => void;
   onSelectDemoTemplate: (templateId: TemplateId) => void;
   onSelectPricingAudience: (audience: PricingAudienceFilter) => void;

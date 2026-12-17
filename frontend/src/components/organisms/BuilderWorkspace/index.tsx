@@ -24,17 +24,17 @@ import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
 import { BuilderPreviewPane } from '@/components/molecules/BuilderPreviewPane';
 import { BuilderStepNav } from '@/components/molecules/BuilderStepNav';
-import { getAllTemplates } from '@/templates/registry';
+import { getAllTemplates, getTemplateEntry } from '@/templates/registry';
 import type { BuilderStep } from '@/hooks/useInvitationBuilder';
 import type { MusicTrackId } from '@/types/invitation';
 import type { BuilderWorkspaceProps } from './types';
 
 const NEXT_STEP_LABELS: Record<BuilderStep, string> = {
-  1: 'Template & Slug',
-  2: 'Couple & Photos',
-  3: 'Events',
-  4: 'Story & Gallery',
-  5: 'Venue & Audio',
+  1: 'Couple & Photos',
+  2: 'Events',
+  3: 'Story & Gallery',
+  4: 'Venue & Audio',
+  5: 'Link & Branding',
 };
 
 function toDateTimeLocalValue(iso: string): string {
@@ -91,9 +91,11 @@ export function BuilderWorkspace({
   onRemoveGalleryPhoto,
 }: BuilderWorkspaceProps) {
   const presets = getAllTemplates().map((entry) => entry.meta);
-  const [pendingNextStep, setPendingNextStep] = useState<BuilderStep | null>(
-    null
-  );
+  const activeTemplate = getTemplateEntry(templateId).meta;
+  const [isTemplateModalOpen, setIsTemplateModalOpen] = useState(false);
+  const [slugLockModalIntent, setSlugLockModalIntent] = useState<
+    'lock' | 'publish' | null
+  >(null);
 
   const isSlugLocked =
     Boolean(content.slugLocked) || invitation.status === 'published';
@@ -115,23 +117,33 @@ export function BuilderWorkspace({
         : null;
 
   const handleNavigateStep = (targetStep: BuilderStep, shouldSave = false) => {
-    if (step === 1 && targetStep !== 1 && !isSlugLocked) {
-      if (
-        slugStatus === 'taken' ||
-        slugStatus === 'invalid' ||
-        !slug.trim()
-      ) {
-        onSaveNow();
-        return;
-      }
-      setPendingNextStep(targetStep);
-      return;
-    }
-
     if (shouldSave) {
       onSaveNow();
     }
     onSelectStep(targetStep);
+  };
+
+  const handleRequestSlugLock = (intent: 'lock' | 'publish') => {
+    if (isSlugLocked) {
+      if (intent === 'publish') {
+        onPublishClick();
+      }
+      return;
+    }
+
+    if (
+      slugStatus === 'taken' ||
+      slugStatus === 'invalid' ||
+      !slug.trim()
+    ) {
+      if (step !== 5) {
+        onSelectStep(5);
+      }
+      onSaveNow();
+      return;
+    }
+
+    setSlugLockModalIntent(intent);
   };
 
   return (
@@ -219,7 +231,7 @@ export function BuilderWorkspace({
               variant="primary"
               size="sm"
               leftIcon={<Rocket className="h-4 w-4" />}
-              onClick={onPublishClick}
+              onClick={() => handleRequestSlugLock('publish')}
             >
               Publish
             </Button>
@@ -233,6 +245,30 @@ export function BuilderWorkspace({
           {uploadError && <AlertBanner tone="error" message={uploadError} />}
           {publishNotice && <AlertBanner tone="info" message={publishNotice} />}
 
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#eadfd1] bg-white px-4 py-2.5">
+            <div className="flex items-center gap-2.5">
+              <span
+                className="h-4 w-4 shrink-0 rounded-full border border-[#dfd6cb]"
+                style={{ backgroundColor: activeTemplate.backgroundHex }}
+                aria-hidden="true"
+              />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#7d5320]">
+                Theme
+              </span>
+              <span className="text-sm font-bold text-[#26141d]">
+                {`${activeTemplate.label} · ₹${activeTemplate.priceInr.toLocaleString('en-IN')}`}
+              </span>
+            </div>
+
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsTemplateModalOpen(true)}
+            >
+              Change
+            </Button>
+          </div>
+
           <BuilderStepNav
             activeStep={step}
             onSelectStep={(nextStep) => handleNavigateStep(nextStep)}
@@ -240,79 +276,8 @@ export function BuilderWorkspace({
 
           {step === 1 && (
             <div className="ui-builder__panel">
-              <h2 className="ui-builder__panel-title">1. Template &amp; URL Slug</h2>
-
-              <div className="grid gap-3 sm:grid-cols-3">
-                {presets.map((preset) => {
-                  const active = templateId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => onSelectTemplate(preset.id)}
-                      className={`rounded-xl border p-3 text-left transition ${
-                        active
-                          ? 'border-[#2f1422] bg-[#faf6f0] ring-2 ring-[#2f1422]/20'
-                          : 'border-[#dfd6cb] bg-white'
-                      }`}
-                    >
-                      <div
-                        className="mb-2 h-8 rounded-lg"
-                        style={{ backgroundColor: preset.backgroundHex }}
-                      />
-                      <div className="flex items-center justify-between gap-1">
-                        <p className="text-sm font-bold text-[#26141d]">
-                          {preset.label}
-                        </p>
-                        <span className="text-xs font-bold text-[#7d5320]">
-                          ₹{preset.priceInr.toLocaleString('en-IN')}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#6b5a62]">
-                        {preset.tierLabel} · {preset.tagline}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#7d5320]">
-                    Invitation Link
-                  </span>
-                  {isSlugLocked && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#dfd6cb] bg-[#f7f4f0] px-2.5 py-0.5 text-xs font-semibold text-[#524048]">
-                      <Lock className="h-3 w-3" aria-hidden="true" />
-                      <span>Locked</span>
-                    </span>
-                  )}
-                </div>
-
-                <Input
-                  id="builder-slug"
-                  label="Custom Invitation URL Slug"
-                  value={slug}
-                  disabled={isSlugLocked}
-                  readOnly={isSlugLocked}
-                  leftIcon={
-                    isSlugLocked ? (
-                      <Lock className="h-4 w-4" aria-hidden="true" />
-                    ) : undefined
-                  }
-                  error={slugError}
-                  helperText={slugHelper}
-                  onChange={(e) => onSlugChange(e.target.value)}
-                />
-              </div>
-            </div>
-          )}
-
-          {step === 2 && (
-            <div className="ui-builder__panel">
               <h2 className="ui-builder__panel-title">
-                2. Couple, Parents &amp; Photos
+                1. Couple, Parents &amp; Photos
               </h2>
 
               <Input
@@ -481,11 +446,11 @@ export function BuilderWorkspace({
             </div>
           )}
 
-          {step === 3 && (
+          {step === 2 && (
             <div className="ui-builder__panel">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="ui-builder__panel-title">
-                  3. Wedding Events ({events.length})
+                  2. Wedding Events ({events.length})
                 </h2>
                 <Button
                   size="sm"
@@ -615,10 +580,10 @@ export function BuilderWorkspace({
             </div>
           )}
 
-          {step === 4 && (
+          {step === 3 && (
             <div className="ui-builder__panel">
               <h2 className="ui-builder__panel-title">
-                4. Story, Video &amp; 10-Photo Gallery
+                3. Story, Video &amp; 10-Photo Gallery
               </h2>
 
               <Input
@@ -706,10 +671,10 @@ export function BuilderWorkspace({
             </div>
           )}
 
-          {step === 5 && (
+          {step === 4 && (
             <div className="ui-builder__panel">
               <h2 className="ui-builder__panel-title">
-                5. Venue Guide, Music, Livestream &amp; Branding
+                4. Venue Guide, Music &amp; Livestream
               </h2>
 
               <Input
@@ -815,9 +780,58 @@ export function BuilderWorkspace({
                   />
                 </div>
               )}
+            </div>
+          )}
 
-              {(workspace.type === 'agency' || isWhitelabel) && (
-                <div className="rounded-xl border border-[#e6ddd1] bg-[#fcfaf6] p-4 flex flex-col gap-3">
+          {step === 5 && (
+            <div className="ui-builder__panel">
+              <h2 className="ui-builder__panel-title">5. Link &amp; Branding</h2>
+
+              <div className="flex flex-col gap-3 rounded-xl border border-[#e6ddd1] bg-[#fcfaf6] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#7d5320]">
+                    Invitation Link
+                  </span>
+                  {isSlugLocked && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#dfd6cb] bg-[#f7f4f0] px-2.5 py-0.5 text-xs font-semibold text-[#524048]">
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                      <span>Locked</span>
+                    </span>
+                  )}
+                </div>
+
+                <Input
+                  id="builder-slug"
+                  label="Custom Invitation URL Slug"
+                  value={slug}
+                  disabled={isSlugLocked}
+                  readOnly={isSlugLocked}
+                  leftIcon={
+                    isSlugLocked ? (
+                      <Lock className="h-4 w-4" aria-hidden="true" />
+                    ) : undefined
+                  }
+                  error={slugError}
+                  helperText={slugHelper}
+                  onChange={(e) => onSlugChange(e.target.value)}
+                />
+
+                {!isSlugLocked && (
+                  <div className="flex items-center justify-end">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      leftIcon={<Lock className="h-3.5 w-3.5" />}
+                      onClick={() => handleRequestSlugLock('lock')}
+                    >
+                      Confirm &amp; Lock URL Slug
+                    </Button>
+                  </div>
+                )}
+              </div>
+
+              {workspace.type === 'agency' || isWhitelabel ? (
+                <div className="flex flex-col gap-3 rounded-xl border border-[#e6ddd1] bg-[#fcfaf6] p-4">
                   <label className="flex items-center gap-2 text-sm font-semibold text-[#26141d]">
                     <input
                       type="checkbox"
@@ -841,6 +855,11 @@ export function BuilderWorkspace({
                     />
                   )}
                 </div>
+              ) : (
+                <p className="text-xs text-[#6b5a62]">
+                  Agency white-label custom footers are available when creating
+                  invitations inside an Agency workspace.
+                </p>
               )}
             </div>
           )}
@@ -887,7 +906,7 @@ export function BuilderWorkspace({
                       variant="primary"
                       size="md"
                       leftIcon={<Rocket className="h-4 w-4" />}
-                      onClick={onPublishClick}
+                      onClick={() => handleRequestSlugLock('publish')}
                     >
                       Publish Invitation
                     </Button>
@@ -906,7 +925,79 @@ export function BuilderWorkspace({
         />
       </div>
 
-      {pendingNextStep !== null && (
+      {isTemplateModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1b0914]/60 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="switch-template-dialog-title"
+        >
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#eadfd1] bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3
+                  id="switch-template-dialog-title"
+                  className="text-lg font-bold text-[#26141d]"
+                >
+                  Switch Template
+                </h3>
+                <p className="text-sm text-[#6b5a62]">
+                  Your couple details, events, and photos stay intact when
+                  switching themes.
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close template switcher"
+                onClick={() => setIsTemplateModalOpen(false)}
+                className="rounded-lg border border-[#dfd6cb] bg-white p-1.5 text-[#524048] hover:bg-[#faf6f0]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+              {presets.map((preset) => {
+                const active = templateId === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      onSelectTemplate(preset.id);
+                      setIsTemplateModalOpen(false);
+                    }}
+                    className={`rounded-xl border p-3 text-left transition ${
+                      active
+                        ? 'border-[#2f1422] bg-[#faf6f0] ring-2 ring-[#2f1422]/20'
+                        : 'border-[#dfd6cb] bg-white hover:border-[#c8b9a7]'
+                    }`}
+                  >
+                    <div
+                      className="mb-2 h-8 rounded-lg"
+                      style={{ backgroundColor: preset.backgroundHex }}
+                    />
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="text-sm font-bold text-[#26141d]">
+                        {preset.label}
+                      </p>
+                      <span className="text-xs font-bold text-[#7d5320]">
+                        ₹{preset.priceInr.toLocaleString('en-IN')}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#6b5a62]">
+                      {preset.tierLabel} · {preset.tagline}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {slugLockModalIntent !== null && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#1b0914]/60 p-4 backdrop-blur-xs"
           role="dialog"
@@ -939,7 +1030,12 @@ export function BuilderWorkspace({
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setPendingNextStep(null)}
+                onClick={() => {
+                  setSlugLockModalIntent(null);
+                  if (step !== 5) {
+                    onSelectStep(5);
+                  }
+                }}
               >
                 Edit Slug
               </Button>
@@ -947,14 +1043,16 @@ export function BuilderWorkspace({
                 variant="primary"
                 size="sm"
                 onClick={() => {
-                  const target = pendingNextStep;
-                  setPendingNextStep(null);
+                  const intent = slugLockModalIntent;
+                  setSlugLockModalIntent(null);
                   if (onConfirmSlugLock) {
                     onConfirmSlugLock();
                   } else {
                     onSaveNow();
                   }
-                  onSelectStep(target);
+                  if (intent === 'publish') {
+                    onPublishClick();
+                  }
                 }}
               >
                 Confirm &amp; Continue

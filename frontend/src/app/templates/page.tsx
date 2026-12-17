@@ -1,13 +1,16 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { io } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { BRAND } from '@/lib/brand';
 import { isSupabaseConfigured } from '@/lib/env';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { parseFilterSearchParams } from '@/lib/templates/catalogFilter';
 import { ensurePersonalWorkspace } from '@/lib/workspace/ensurePersonalWorkspace';
 import { fetchUserWorkspaces } from '@/lib/workspace/workspaceService';
+import { isRegisteredTemplate } from '@/templates/registry';
 import type { Workspace } from '@/types/invitation';
+import TemplatesLoading from './loading';
 import { TemplatesCatalogView } from './TemplatesCatalogView';
 
 export const metadata: Metadata = {
@@ -46,12 +49,16 @@ async function TemplatesCatalogContent({
 
       if (user) {
         isAuthenticated = true;
-        const { workspace: personal } = await ensurePersonalWorkspace(
-          supabase,
-          user
-        );
         const all = await fetchUserWorkspaces(supabase, user.id);
-        workspaces = all.length > 0 ? all : [personal];
+        if (all.length > 0) {
+          workspaces = all;
+        } else {
+          const { workspace: personal } = await ensurePersonalWorkspace(
+            supabase,
+            user
+          );
+          workspaces = [personal];
+        }
 
         const matched = requestedWorkspaceId
           ? workspaces.find((ws) => ws.id === requestedWorkspaceId)
@@ -61,6 +68,15 @@ async function TemplatesCatalogContent({
     } catch {
       // Allow public catalog browsing even if auth lookup fails
     }
+  }
+
+  if (
+    !isAuthenticated &&
+    selectedTemplateId &&
+    isRegisteredTemplate(selectedTemplateId)
+  ) {
+    const startPath = `/start?template=${encodeURIComponent(selectedTemplateId)}`;
+    redirect(`/login?next=${encodeURIComponent(startPath)}`);
   }
 
   return (
@@ -80,13 +96,7 @@ export default function TemplatesPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#faf6f0] text-sm text-[#6b5a62]">
-          Loading template catalog...
-        </div>
-      }
-    >
+    <Suspense fallback={<TemplatesLoading />}>
       <TemplatesCatalogContent searchParams={searchParams} />
     </Suspense>
   );
