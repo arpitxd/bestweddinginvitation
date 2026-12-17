@@ -637,12 +637,10 @@
     &__mirror {
       position: relative;
       width: 100%;
-      max-width: 345px;
+      max-width: 380px;
       aspect-ratio: 3 / 4;
+      container-type: inline-size;
       margin: 0.25rem auto 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     &__frame-img {
@@ -656,49 +654,57 @@
     }
 
     &__overlay {
-      position: relative;
+      position: absolute;
+      top: 30.5%;
+      bottom: 32%;
+      left: 50.6%;
+      transform: translateX(-50%);
+      width: 46%;
       z-index: 2;
-      width: 62%;
-      margin-top: -12%;
-      padding: 0.5rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
     }
 
     &__month {
       font-family: var(--font-editorial), var(--font-serif-display), Georgia, serif;
-      font-size: 0.92rem;
+      font-size: 3.6cqw;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--sv-ink);
-      margin-bottom: 0.65rem;
+      margin-bottom: 1.8cqw;
+      white-space: nowrap;
     }
 
     &__grid {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 0.18rem 0.1rem;
+      gap: 0.45cqw 0.2cqw;
       align-items: center;
       justify-items: center;
     }
 
     &__weekday {
-      font-size: 0.54rem;
+      font-size: 2.3cqw;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       color: var(--sv-muted);
-      padding-bottom: 0.2rem;
+      padding-bottom: 0.5cqw;
     }
 
     &__cell {
       position: relative;
-      width: 1.5rem;
-      height: 1.5rem;
+      width: 5.8cqw;
+      height: 5.4cqw;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-editorial), Georgia, serif;
-      font-size: 0.78rem;
+      font-size: 3.3cqw;
       font-weight: 500;
       color: var(--sv-ink);
 
