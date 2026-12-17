@@ -168,7 +168,7 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
                 src={content.couple.partner1PhotoUrl}
                 alt={content.couple.partner1Name}
                 shape="organic-blob"
-                caption="The Bride / Partner"
+                caption="The Groom"
                 className="tpl-ivory-minimalist__blob-photo"
               />
             )}
@@ -186,7 +186,7 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
                 src={content.couple.partner2PhotoUrl}
                 alt={content.couple.partner2Name}
                 shape="organic-blob"
-                caption="The Groom / Partner"
+                caption="The Bride"
                 className="tpl-ivory-minimalist__blob-photo"
               />
             )}

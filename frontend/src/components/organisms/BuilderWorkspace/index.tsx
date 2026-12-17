@@ -275,13 +275,13 @@ export function BuilderWorkspace({
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
                   id="partner1-name"
-                  label="Partner 1 Name"
+                  label="Groom Name"
                   value={content.couple.partner1Name}
                   onChange={(e) => onUpdateCouple('partner1Name', e.target.value)}
                 />
                 <Input
                   id="partner2-name"
-                  label="Partner 2 Name"
+                  label="Bride Name"
                   value={content.couple.partner2Name}
                   onChange={(e) => onUpdateCouple('partner2Name', e.target.value)}
                 />
@@ -290,7 +290,7 @@ export function BuilderWorkspace({
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
                   id="partner1-parents"
-                  label="Partner 1 Parents"
+                  label="Groom's Parents"
                   value={content.couple.partner1Parents}
                   onChange={(e) =>
                     onUpdateCouple('partner1Parents', e.target.value)
@@ -298,7 +298,7 @@ export function BuilderWorkspace({
                 />
                 <Input
                   id="partner2-parents"
-                  label="Partner 2 Parents"
+                  label="Bride's Parents"
                   value={content.couple.partner2Parents}
                   onChange={(e) =>
                     onUpdateCouple('partner2Parents', e.target.value)
@@ -318,8 +318,8 @@ export function BuilderWorkspace({
                 {(
                   [
                     ['hero', 'Hero Cover Photo'],
-                    ['partner1', 'Partner 1 Photo'],
-                    ['partner2', 'Partner 2 Photo'],
+                    ['partner1', 'Groom Photo'],
+                    ['partner2', 'Bride Photo'],
                   ] as const
                 ).map(([category, label]) => (
                   <label

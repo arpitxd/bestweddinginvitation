@@ -71,7 +71,8 @@ describe('BuilderWorkspace organism', () => {
       })
     ).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText('Partner 1 Name'), {
+    expect(screen.getByLabelText('Bride Name')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Groom Name'), {
       target: { value: 'Rohan Singhania' },
     });
     expect(onUpdateCouple).toHaveBeenCalledWith('partner1Name', 'Rohan Singhania');
