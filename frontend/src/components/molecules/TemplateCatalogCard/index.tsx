@@ -124,12 +124,12 @@ export function TemplateCatalogCard({
           </div>
         </div>
 
-        <div className="ui-catalog-card__actions">
+        <div className="ui-catalog-card__actions flex items-center gap-2">
           <Link
             href={`/demo/${template.id}?to=Rahul%20Sharma`}
             target="_blank"
             rel="noopener noreferrer"
-            className="ui-catalog-card__demo-btn"
+            className="ui-button ui-button--outline ui-button--sm ui-catalog-card__demo-btn h-10! flex-1 gap-1.5! px-3! text-[13px]! whitespace-nowrap no-underline"
           >
             <span>Live Demo</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -137,7 +137,7 @@ export function TemplateCatalogCard({
 
           <Button
             size="sm"
-            className="ui-catalog-card__use-btn"
+            className="ui-catalog-card__use-btn h-10! flex-[1.15] gap-1.5! px-3! text-[13px]! whitespace-nowrap"
             isLoading={isCreating}
             disabled={isDisabled}
             rightIcon={<ArrowRight className="h-3.5 w-3.5 shrink-0" />}
