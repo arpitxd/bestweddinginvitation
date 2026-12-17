@@ -466,7 +466,7 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
           <header className="sv-hero" aria-label="Wedding invitation hero">
             <motion.img
               src={heroImageUrl}
-              alt={`${content.couple.partner1Name} and ${content.couple.partner2Name} wedding backdrop`}
+              alt={`${content.couple.partner2Name} and ${content.couple.partner1Name} wedding backdrop`}
               className="sv-hero__bg"
               initial={instantHero ? false : { scale: 1.07 }}
               animate={
@@ -549,7 +549,7 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
                 {isOpen || instantHero ? (
                   <>
                     <AnimatedScriptName
-                      text={p1First}
+                      text={p2First}
                       startDelay={0.55}
                       instant={instantHero}
                     />
@@ -559,20 +559,20 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{
                         duration: 0.4,
-                        delay: 0.55 + p1First.length * 0.045,
+                        delay: 0.55 + p2First.length * 0.045,
                         ease: LUXURY_EASE,
                       }}
                     >
                       &amp;
                     </motion.span>
                     <AnimatedScriptName
-                      text={p2First}
-                      startDelay={0.65 + p1First.length * 0.045}
+                      text={p1First}
+                      startDelay={0.65 + p2First.length * 0.045}
                       instant={instantHero}
                     />
                   </>
                 ) : (
-                  `${p1First} & ${p2First}`
+                  `${p2First} & ${p1First}`
                 )}
               </h1>
 
@@ -1430,7 +1430,7 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
               <RevealBlock disabled={skipScrollReveal} y={28} delay={0.14}>
                 <img
                   src="/templates/sunset-vows/closing-couple.png"
-                  alt={`${content.couple.partner1Name} and ${content.couple.partner2Name} illustration`}
+                  alt={`${content.couple.partner2Name} and ${content.couple.partner1Name} illustration`}
                   className="sv-finale__couple-img"
                 />
               </RevealBlock>

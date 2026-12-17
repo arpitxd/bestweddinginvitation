@@ -51,8 +51,8 @@ export function RoyalHeritageTemplate(props: TemplateComponentProps) {
           doorStyle="royal-wood"
           crestIcon="ganesha"
           blessingText="|| Shree Ganeshay Namah ||"
-          partner1Name={content.couple.partner1Name}
-          partner2Name={content.couple.partner2Name}
+          partner1Name={content.couple.partner2Name}
+          partner2Name={content.couple.partner1Name}
           formattedDate={formattedDate}
           guestName={guestName}
           hasMusic={audio.isAvailable}
@@ -107,7 +107,7 @@ export function RoyalHeritageTemplate(props: TemplateComponentProps) {
             <div className="tpl-royal-heritage__hero-photo">
               <PhotoFrame
                 src={content.couple.heroPhotoUrl}
-                alt={`${content.couple.partner1Name} and ${content.couple.partner2Name}`}
+                alt={`${content.couple.partner2Name} and ${content.couple.partner1Name}`}
                 shape="mughal-arch"
               />
             </div>
@@ -115,7 +115,7 @@ export function RoyalHeritageTemplate(props: TemplateComponentProps) {
 
           <p className="tpl-royal-heritage__kicker">Royal Wedding Celebration</p>
           <h1 className="tpl-royal-heritage__names">
-            {content.couple.partner1Name} &amp; {content.couple.partner2Name}
+            {content.couple.partner2Name} &amp; {content.couple.partner1Name}
           </h1>
           <p className="tpl-royal-heritage__date">{formattedDate}</p>
           {content.venueGuide.mainVenueName && (
@@ -135,23 +135,6 @@ export function RoyalHeritageTemplate(props: TemplateComponentProps) {
 
         <div className="tpl-royal-heritage__couple-grid">
           <article className="tpl-royal-heritage__arch-card">
-            {content.couple.partner1PhotoUrl && (
-              <PhotoFrame
-                src={content.couple.partner1PhotoUrl}
-                alt={content.couple.partner1Name}
-                shape="floral-wreath"
-                className="tpl-royal-heritage__avatar"
-              />
-            )}
-            <h3 className="tpl-royal-heritage__person-name">
-              {content.couple.partner1Name}
-            </h3>
-            <p className="tpl-royal-heritage__parents">
-              {content.couple.partner1Parents}
-            </p>
-          </article>
-
-          <article className="tpl-royal-heritage__arch-card">
             {content.couple.partner2PhotoUrl && (
               <PhotoFrame
                 src={content.couple.partner2PhotoUrl}
@@ -165,6 +148,23 @@ export function RoyalHeritageTemplate(props: TemplateComponentProps) {
             </h3>
             <p className="tpl-royal-heritage__parents">
               {content.couple.partner2Parents}
+            </p>
+          </article>
+
+          <article className="tpl-royal-heritage__arch-card">
+            {content.couple.partner1PhotoUrl && (
+              <PhotoFrame
+                src={content.couple.partner1PhotoUrl}
+                alt={content.couple.partner1Name}
+                shape="floral-wreath"
+                className="tpl-royal-heritage__avatar"
+              />
+            )}
+            <h3 className="tpl-royal-heritage__person-name">
+              {content.couple.partner1Name}
+            </h3>
+            <p className="tpl-royal-heritage__parents">
+              {content.couple.partner1Parents}
             </p>
           </article>
         </div>

@@ -28,7 +28,7 @@ export async function generateMetadata({
   const preset = getInviteThemePreset(template);
   const bundle = getDemoInvitationBundle(template);
   const { couple, primaryDateIso } = bundle.invitation.content_json;
-  const coupleTitle = `${couple.partner1Name} & ${couple.partner2Name}`;
+  const coupleTitle = `${couple.partner2Name} & ${couple.partner1Name}`;
 
   return {
     title: `${coupleTitle} (${preset.label} Demo) | ${BRAND.name}`,

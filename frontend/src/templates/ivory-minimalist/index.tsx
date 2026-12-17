@@ -60,8 +60,8 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
         <EnvelopeSealSplash
           envelopeTone="sage-botanical"
           sealText="Together With Our Families"
-          partner1Name={content.couple.partner1Name}
-          partner2Name={content.couple.partner2Name}
+          partner1Name={content.couple.partner2Name}
+          partner2Name={content.couple.partner1Name}
           formattedDate={formattedDate}
           guestName={guestName}
           hasMusic={audio.isAvailable}
@@ -76,14 +76,14 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
       {/* Editorial Hero with Full-Bleed Photo + Overlapping Double-Bordered Save-the-Date Card + Integrated Countdown */}
       <header className="tpl-ivory-minimalist__hero">
         <p className="tpl-ivory-minimalist__monogram">
-          {p1Initial} &amp; {p2Initial} · Editorial Edition
+          {p2Initial} &amp; {p1Initial} · Editorial Edition
         </p>
 
         {content.couple.heroPhotoUrl && (
           <div className="tpl-ivory-minimalist__bleed-wrap">
             <img
               src={content.couple.heroPhotoUrl}
-              alt={`${content.couple.partner1Name} and ${content.couple.partner2Name}`}
+              alt={`${content.couple.partner2Name} and ${content.couple.partner1Name}`}
               className="tpl-ivory-minimalist__bleed-img"
             />
           </div>
@@ -111,7 +111,7 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
 
             <p className="tpl-ivory-minimalist__kicker">The Wedding Of</p>
             <h1 className="tpl-ivory-minimalist__names">
-              {content.couple.partner1Name} &amp; {content.couple.partner2Name}
+              {content.couple.partner2Name} &amp; {content.couple.partner1Name}
             </h1>
 
             <p className="tpl-ivory-minimalist__date">
@@ -163,24 +163,6 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
 
         <div className="tpl-ivory-minimalist__couple-grid">
           <article className="tpl-ivory-minimalist__couple-card">
-            {content.couple.partner1PhotoUrl && (
-              <PhotoFrame
-                src={content.couple.partner1PhotoUrl}
-                alt={content.couple.partner1Name}
-                shape="organic-blob"
-                caption="The Groom"
-                className="tpl-ivory-minimalist__blob-photo"
-              />
-            )}
-            <h3 className="tpl-ivory-minimalist__person-name">
-              {content.couple.partner1Name}
-            </h3>
-            <p className="tpl-ivory-minimalist__parents">
-              {content.couple.partner1Parents}
-            </p>
-          </article>
-
-          <article className="tpl-ivory-minimalist__couple-card">
             {content.couple.partner2PhotoUrl && (
               <PhotoFrame
                 src={content.couple.partner2PhotoUrl}
@@ -195,6 +177,24 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
             </h3>
             <p className="tpl-ivory-minimalist__parents">
               {content.couple.partner2Parents}
+            </p>
+          </article>
+
+          <article className="tpl-ivory-minimalist__couple-card">
+            {content.couple.partner1PhotoUrl && (
+              <PhotoFrame
+                src={content.couple.partner1PhotoUrl}
+                alt={content.couple.partner1Name}
+                shape="organic-blob"
+                caption="The Groom"
+                className="tpl-ivory-minimalist__blob-photo"
+              />
+            )}
+            <h3 className="tpl-ivory-minimalist__person-name">
+              {content.couple.partner1Name}
+            </h3>
+            <p className="tpl-ivory-minimalist__parents">
+              {content.couple.partner1Parents}
             </p>
           </article>
         </div>

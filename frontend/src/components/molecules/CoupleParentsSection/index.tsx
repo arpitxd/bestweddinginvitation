@@ -13,18 +13,6 @@ export function CoupleParentsSection({
 
       <div className="inv-couple__grid">
         <article className="inv-couple__card">
-          {couple.partner1PhotoUrl && (
-            <img
-              src={couple.partner1PhotoUrl}
-              alt={couple.partner1Name}
-              className="inv-couple__avatar"
-            />
-          )}
-          <h3 className="inv-couple__name">{couple.partner1Name}</h3>
-          <p className="inv-couple__parents">{couple.partner1Parents}</p>
-        </article>
-
-        <article className="inv-couple__card">
           {couple.partner2PhotoUrl && (
             <img
               src={couple.partner2PhotoUrl}
@@ -34,6 +22,18 @@ export function CoupleParentsSection({
           )}
           <h3 className="inv-couple__name">{couple.partner2Name}</h3>
           <p className="inv-couple__parents">{couple.partner2Parents}</p>
+        </article>
+
+        <article className="inv-couple__card">
+          {couple.partner1PhotoUrl && (
+            <img
+              src={couple.partner1PhotoUrl}
+              alt={couple.partner1Name}
+              className="inv-couple__avatar"
+            />
+          )}
+          <h3 className="inv-couple__name">{couple.partner1Name}</h3>
+          <p className="inv-couple__parents">{couple.partner1Parents}</p>
         </article>
       </div>
 

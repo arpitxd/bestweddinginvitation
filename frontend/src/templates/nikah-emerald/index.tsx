@@ -51,8 +51,8 @@ export function NikahEmeraldTemplate(props: TemplateComponentProps) {
           doorStyle="emerald-gold"
           crestIcon="crescent"
           blessingText="Bismillah · With the Blessings of Allah"
-          partner1Name={content.couple.partner1Name}
-          partner2Name={content.couple.partner2Name}
+          partner1Name={content.couple.partner2Name}
+          partner2Name={content.couple.partner1Name}
           formattedDate={formattedDate}
           guestName={guestName}
           hasMusic={audio.isAvailable}
@@ -96,7 +96,7 @@ export function NikahEmeraldTemplate(props: TemplateComponentProps) {
             <div className="tpl-nikah-emerald__hero-photo">
               <PhotoFrame
                 src={content.couple.heroPhotoUrl}
-                alt={`${content.couple.partner1Name} and ${content.couple.partner2Name}`}
+                alt={`${content.couple.partner2Name} and ${content.couple.partner1Name}`}
                 shape="mughal-arch"
               />
             </div>
@@ -106,7 +106,7 @@ export function NikahEmeraldTemplate(props: TemplateComponentProps) {
             In The Name Of Allah, The Most Merciful
           </p>
           <h1 className="tpl-nikah-emerald__names">
-            {content.couple.partner1Name} &amp; {content.couple.partner2Name}
+            {content.couple.partner2Name} &amp; {content.couple.partner1Name}
           </h1>
           <p className="tpl-nikah-emerald__date">{formattedDate}</p>
           {content.venueGuide.mainVenueName && (
@@ -128,23 +128,6 @@ export function NikahEmeraldTemplate(props: TemplateComponentProps) {
 
         <div className="tpl-nikah-emerald__couple-grid">
           <article className="tpl-nikah-emerald__couple-card">
-            {content.couple.partner1PhotoUrl && (
-              <PhotoFrame
-                src={content.couple.partner1PhotoUrl}
-                alt={content.couple.partner1Name}
-                shape="mughal-arch"
-                className="tpl-nikah-emerald__avatar"
-              />
-            )}
-            <h3 className="tpl-nikah-emerald__person-name">
-              {content.couple.partner1Name}
-            </h3>
-            <p className="tpl-nikah-emerald__parents">
-              {content.couple.partner1Parents}
-            </p>
-          </article>
-
-          <article className="tpl-nikah-emerald__couple-card">
             {content.couple.partner2PhotoUrl && (
               <PhotoFrame
                 src={content.couple.partner2PhotoUrl}
@@ -158,6 +141,23 @@ export function NikahEmeraldTemplate(props: TemplateComponentProps) {
             </h3>
             <p className="tpl-nikah-emerald__parents">
               {content.couple.partner2Parents}
+            </p>
+          </article>
+
+          <article className="tpl-nikah-emerald__couple-card">
+            {content.couple.partner1PhotoUrl && (
+              <PhotoFrame
+                src={content.couple.partner1PhotoUrl}
+                alt={content.couple.partner1Name}
+                shape="mughal-arch"
+                className="tpl-nikah-emerald__avatar"
+              />
+            )}
+            <h3 className="tpl-nikah-emerald__person-name">
+              {content.couple.partner1Name}
+            </h3>
+            <p className="tpl-nikah-emerald__parents">
+              {content.couple.partner1Parents}
             </p>
           </article>
         </div>

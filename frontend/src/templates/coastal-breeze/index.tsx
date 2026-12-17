@@ -50,8 +50,8 @@ export function CoastalBreezeTemplate(props: TemplateComponentProps) {
         <EnvelopeSealSplash
           envelopeTone="champagne-lace"
           sealText="Grace, Joy & Sea Breeze"
-          partner1Name={content.couple.partner1Name}
-          partner2Name={content.couple.partner2Name}
+          partner1Name={content.couple.partner2Name}
+          partner2Name={content.couple.partner1Name}
           formattedDate={formattedDate}
           guestName={guestName}
           hasMusic={audio.isAvailable}
@@ -98,7 +98,7 @@ export function CoastalBreezeTemplate(props: TemplateComponentProps) {
               <div className="tpl-coastal-breeze__hero-photo">
                 <PhotoFrame
                   src={content.couple.heroPhotoUrl}
-                  alt={`${content.couple.partner1Name} and ${content.couple.partner2Name}`}
+                  alt={`${content.couple.partner2Name} and ${content.couple.partner1Name}`}
                   shape="oval-pearl"
                 />
               </div>
@@ -106,7 +106,7 @@ export function CoastalBreezeTemplate(props: TemplateComponentProps) {
 
             <p className="tpl-coastal-breeze__kicker">Together By The Sea</p>
             <h1 className="tpl-coastal-breeze__names">
-              {content.couple.partner1Name} &amp; {content.couple.partner2Name}
+              {content.couple.partner2Name} &amp; {content.couple.partner1Name}
             </h1>
             <p className="tpl-coastal-breeze__date">{formattedDate}</p>
             {content.venueGuide.mainVenueName && (
@@ -145,23 +145,6 @@ export function CoastalBreezeTemplate(props: TemplateComponentProps) {
 
         <div className="tpl-coastal-breeze__couple-grid">
           <article className="tpl-coastal-breeze__couple-card tex-handmade-paper">
-            {content.couple.partner1PhotoUrl && (
-              <PhotoFrame
-                src={content.couple.partner1PhotoUrl}
-                alt={content.couple.partner1Name}
-                shape="oval-pearl"
-                className="tpl-coastal-breeze__avatar"
-              />
-            )}
-            <h3 className="tpl-coastal-breeze__person-name">
-              {content.couple.partner1Name}
-            </h3>
-            <p className="tpl-coastal-breeze__parents">
-              {content.couple.partner1Parents}
-            </p>
-          </article>
-
-          <article className="tpl-coastal-breeze__couple-card tex-handmade-paper">
             {content.couple.partner2PhotoUrl && (
               <PhotoFrame
                 src={content.couple.partner2PhotoUrl}
@@ -175,6 +158,23 @@ export function CoastalBreezeTemplate(props: TemplateComponentProps) {
             </h3>
             <p className="tpl-coastal-breeze__parents">
               {content.couple.partner2Parents}
+            </p>
+          </article>
+
+          <article className="tpl-coastal-breeze__couple-card tex-handmade-paper">
+            {content.couple.partner1PhotoUrl && (
+              <PhotoFrame
+                src={content.couple.partner1PhotoUrl}
+                alt={content.couple.partner1Name}
+                shape="oval-pearl"
+                className="tpl-coastal-breeze__avatar"
+              />
+            )}
+            <h3 className="tpl-coastal-breeze__person-name">
+              {content.couple.partner1Name}
+            </h3>
+            <p className="tpl-coastal-breeze__parents">
+              {content.couple.partner1Parents}
             </p>
           </article>
         </div>

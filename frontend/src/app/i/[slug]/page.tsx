@@ -31,7 +31,7 @@ export async function generateMetadata({
   }
 
   const { couple, primaryDateIso, venueGuide } = bundle.invitation.content_json;
-  const coupleTitle = `${couple.partner1Name} & ${couple.partner2Name}`;
+  const coupleTitle = `${couple.partner2Name} & ${couple.partner1Name}`;
   const formattedDate = formatWeddingDate(primaryDateIso);
   const title = `${coupleTitle} — Wedding Invitation`;
   const description = `Join ${coupleTitle} on ${formattedDate} at ${venueGuide.mainVenueName}. Tap to view schedule & RSVP.`;

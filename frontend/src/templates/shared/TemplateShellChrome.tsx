@@ -45,8 +45,8 @@ export function TemplateShellChrome({
         {!isOpen &&
           (customSplash ?? (
             <InviteSplash
-              partner1Name={couple.partner1Name}
-              partner2Name={couple.partner2Name}
+              partner1Name={couple.partner2Name}
+              partner2Name={couple.partner1Name}
               formattedDate={formattedDate}
               guestName={guestName}
               hasMusic={audio.isAvailable}

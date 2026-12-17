@@ -51,7 +51,7 @@ describe('InviteRenderer organism', () => {
     expect(
       ivoryContainer.querySelector('[data-template="ivory-minimalist"]')
     ).toBeInTheDocument();
-    expect(screen.getByText('K & A · Editorial Edition')).toBeInTheDocument();
+    expect(screen.getByText('A & K · Editorial Edition')).toBeInTheDocument();
     expect(screen.getByText('Curated by Atelier Vows & Co.')).toBeInTheDocument();
 
     const lotus = getDemoInvitationBundle('temple-lotus');

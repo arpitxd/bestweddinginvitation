@@ -274,34 +274,34 @@ export function BuilderWorkspace({
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
-                  id="partner1-name"
-                  label="Groom Name"
-                  value={content.couple.partner1Name}
-                  onChange={(e) => onUpdateCouple('partner1Name', e.target.value)}
-                />
-                <Input
                   id="partner2-name"
                   label="Bride Name"
                   value={content.couple.partner2Name}
                   onChange={(e) => onUpdateCouple('partner2Name', e.target.value)}
                 />
+                <Input
+                  id="partner1-name"
+                  label="Groom Name"
+                  value={content.couple.partner1Name}
+                  onChange={(e) => onUpdateCouple('partner1Name', e.target.value)}
+                />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Input
-                  id="partner1-parents"
-                  label="Groom's Parents"
-                  value={content.couple.partner1Parents}
-                  onChange={(e) =>
-                    onUpdateCouple('partner1Parents', e.target.value)
-                  }
-                />
                 <Input
                   id="partner2-parents"
                   label="Bride's Parents"
                   value={content.couple.partner2Parents}
                   onChange={(e) =>
                     onUpdateCouple('partner2Parents', e.target.value)
+                  }
+                />
+                <Input
+                  id="partner1-parents"
+                  label="Groom's Parents"
+                  value={content.couple.partner1Parents}
+                  onChange={(e) =>
+                    onUpdateCouple('partner1Parents', e.target.value)
                   }
                 />
               </div>
@@ -318,8 +318,8 @@ export function BuilderWorkspace({
                 {(
                   [
                     ['hero', 'Hero Cover Photo'],
-                    ['partner1', 'Groom Photo'],
                     ['partner2', 'Bride Photo'],
+                    ['partner1', 'Groom Photo'],
                   ] as const
                 ).map(([category, label]) => (
                   <label

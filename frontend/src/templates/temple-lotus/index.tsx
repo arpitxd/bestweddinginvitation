@@ -67,8 +67,8 @@ export function TempleLotusTemplate(props: TemplateComponentProps) {
           doorStyle="teal-marigold"
           crestIcon="lotus"
           blessingText="|| Subha Muhurtham · Om Sri Ganeshaya Namah ||"
-          partner1Name={content.couple.partner1Name}
-          partner2Name={content.couple.partner2Name}
+          partner1Name={content.couple.partner2Name}
+          partner2Name={content.couple.partner1Name}
           formattedDate={formattedDate}
           guestName={guestName}
           hasMusic={audio.isAvailable}
@@ -115,7 +115,7 @@ export function TempleLotusTemplate(props: TemplateComponentProps) {
             <div className="tpl-temple-lotus__hero-photo">
               <PhotoFrame
                 src={content.couple.heroPhotoUrl}
-                alt={`${content.couple.partner1Name} and ${content.couple.partner2Name}`}
+                alt={`${content.couple.partner2Name} and ${content.couple.partner1Name}`}
                 shape="marigold-arch"
               />
             </div>
@@ -125,7 +125,7 @@ export function TempleLotusTemplate(props: TemplateComponentProps) {
             Mangalam Bhagavan Vishnu · Subha Vivah
           </p>
           <h1 className="tpl-temple-lotus__names">
-            {content.couple.partner1Name} &amp; {content.couple.partner2Name}
+            {content.couple.partner2Name} &amp; {content.couple.partner1Name}
           </h1>
           <p className="tpl-temple-lotus__date">{formattedDate}</p>
           {content.venueGuide.mainVenueName && (
@@ -158,23 +158,6 @@ export function TempleLotusTemplate(props: TemplateComponentProps) {
 
         <div className="tpl-temple-lotus__couple-grid">
           <article className="tpl-temple-lotus__couple-card">
-            {content.couple.partner1PhotoUrl && (
-              <PhotoFrame
-                src={content.couple.partner1PhotoUrl}
-                alt={content.couple.partner1Name}
-                shape="marigold-arch"
-                className="tpl-temple-lotus__avatar"
-              />
-            )}
-            <h3 className="tpl-temple-lotus__person-name">
-              {content.couple.partner1Name}
-            </h3>
-            <p className="tpl-temple-lotus__parents">
-              {content.couple.partner1Parents}
-            </p>
-          </article>
-
-          <article className="tpl-temple-lotus__couple-card">
             {content.couple.partner2PhotoUrl && (
               <PhotoFrame
                 src={content.couple.partner2PhotoUrl}
@@ -188,6 +171,23 @@ export function TempleLotusTemplate(props: TemplateComponentProps) {
             </h3>
             <p className="tpl-temple-lotus__parents">
               {content.couple.partner2Parents}
+            </p>
+          </article>
+
+          <article className="tpl-temple-lotus__couple-card">
+            {content.couple.partner1PhotoUrl && (
+              <PhotoFrame
+                src={content.couple.partner1PhotoUrl}
+                alt={content.couple.partner1Name}
+                shape="marigold-arch"
+                className="tpl-temple-lotus__avatar"
+              />
+            )}
+            <h3 className="tpl-temple-lotus__person-name">
+              {content.couple.partner1Name}
+            </h3>
+            <p className="tpl-temple-lotus__parents">
+              {content.couple.partner1Parents}
             </p>
           </article>
         </div>

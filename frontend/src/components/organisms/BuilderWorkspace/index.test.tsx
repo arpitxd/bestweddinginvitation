@@ -67,7 +67,7 @@ describe('BuilderWorkspace organism', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Aarav Singhania & Meera Kapoor/i,
+        name: /Meera Kapoor & Aarav Singhania/i,
       })
     ).toBeInTheDocument();
 
