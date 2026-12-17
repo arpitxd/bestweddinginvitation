@@ -4,6 +4,7 @@
 import Link from 'next/link';
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowDown,
   ArrowUp,
   Check,
@@ -22,8 +23,17 @@ import { Input } from '@/components/atoms/Input';
 import { BuilderPreviewPane } from '@/components/molecules/BuilderPreviewPane';
 import { BuilderStepNav } from '@/components/molecules/BuilderStepNav';
 import { getAllTemplates } from '@/templates/registry';
+import type { BuilderStep } from '@/hooks/useInvitationBuilder';
 import type { MusicTrackId } from '@/types/invitation';
 import type { BuilderWorkspaceProps } from './types';
+
+const NEXT_STEP_LABELS: Record<BuilderStep, string> = {
+  1: 'Template & Slug',
+  2: 'Couple & Photos',
+  3: 'Events',
+  4: 'Story & Gallery',
+  5: 'Venue & Audio',
+};
 
 function toDateTimeLocalValue(iso: string): string {
   if (!iso) return '';
@@ -701,6 +711,59 @@ export function BuilderWorkspace({
               )}
             </div>
           )}
+
+          <div className="ui-builder__step-footer">
+            <div>
+              {step > 1 && (
+                <Button
+                  variant="outline"
+                  size="md"
+                  leftIcon={<ArrowLeft className="h-4 w-4" />}
+                  onClick={() => onSelectStep((step - 1) as BuilderStep)}
+                >
+                  Back
+                </Button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              {step < 5 ? (
+                <Button
+                  variant="primary"
+                  size="md"
+                  rightIcon={<ArrowRight className="h-4 w-4" />}
+                  onClick={() => {
+                    onSaveNow();
+                    onSelectStep((step + 1) as BuilderStep);
+                  }}
+                >
+                  {`Save & Continue to ${NEXT_STEP_LABELS[(step + 1) as BuilderStep]}`}
+                </Button>
+              ) : (
+                <>
+                  <Button
+                    variant="outline"
+                    size="md"
+                    isLoading={saveStatus === 'saving'}
+                    leftIcon={<Save className="h-4 w-4" />}
+                    onClick={onSaveNow}
+                  >
+                    Save Draft
+                  </Button>
+                  {invitation.status !== 'published' && (
+                    <Button
+                      variant="primary"
+                      size="md"
+                      leftIcon={<Rocket className="h-4 w-4" />}
+                      onClick={onPublishClick}
+                    >
+                      Publish Invitation
+                    </Button>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
         </section>
 
         <BuilderPreviewPane

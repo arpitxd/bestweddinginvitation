@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { loadBuilderBundle } from '@/lib/builder/builderService';
 import { isSupabaseConfigured } from '@/lib/env';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
@@ -17,6 +18,8 @@ async function BuilderContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
+
   if (!isSupabaseConfigured()) {
     redirect('/login');
   }

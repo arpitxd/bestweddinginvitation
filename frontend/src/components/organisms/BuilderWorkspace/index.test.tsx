@@ -19,6 +19,7 @@ describe('BuilderWorkspace organism', () => {
 
     const onUpdateCouple = vi.fn();
     const onSaveNow = vi.fn();
+    const onSelectStep = vi.fn();
 
     render(
       <BuilderWorkspace
@@ -37,7 +38,7 @@ describe('BuilderWorkspace organism', () => {
         uploadingTarget={null}
         uploadError={null}
         copiedPreview={false}
-        onSelectStep={vi.fn()}
+        onSelectStep={onSelectStep}
         onChangeDevice={vi.fn()}
         onSelectTemplate={vi.fn()}
         onSlugChange={vi.fn()}
@@ -77,5 +78,14 @@ describe('BuilderWorkspace organism', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(onSaveNow).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: /Save & Continue to Events/i })
+    );
+    expect(onSaveNow).toHaveBeenCalledTimes(2);
+    expect(onSelectStep).toHaveBeenCalledWith(3);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(onSelectStep).toHaveBeenCalledWith(1);
   });
 });
