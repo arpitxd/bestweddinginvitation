@@ -12,6 +12,7 @@ import {
   AmbientParticles,
   DoorRevealSplash,
   InviteEnvelopeCard,
+  OurFamiliesSection,
   PhotoFrame,
   RsvpConfettiBurst,
   SaveTheDateCalendar,
@@ -309,6 +310,8 @@ export function NikahEmeraldTemplate(props: TemplateComponentProps) {
           onReset={rsvp.resetSubmission}
         />
       </div>
+
+      <OurFamiliesSection families={content.families} tone="emerald" />
 
       {/* Lantern-Lit Courtyard Finale */}
       <div className="tpl-nikah-emerald__finale">

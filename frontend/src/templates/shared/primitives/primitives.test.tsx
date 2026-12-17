@@ -4,6 +4,7 @@ import {
   DoorRevealSplash,
   EnvelopeSealSplash,
   InviteEnvelopeCard,
+  OurFamiliesSection,
   PhotoFrame,
   RsvpConfettiBurst,
 } from './index';
@@ -88,5 +89,26 @@ describe('Luxury Template Primitives', () => {
     expect(container.querySelector('.prim-photo-frame--mughal-arch')).toBeInTheDocument();
     expect(screen.getByText('Couple Portrait')).toBeInTheDocument();
     expect(container.querySelectorAll('.prim-confetti__piece').length).toBeGreaterThan(0);
+  });
+
+  it('OurFamiliesSection renders Best Compliments From, Warm Regards, and Inviting With Great Pleasure', () => {
+    render(
+      <OurFamiliesSection
+        tone="plum"
+        families={{
+          bestComplimentsFrom: ['Mr. Dharma Dugal - Mrs. Sunita Dugal'],
+          warmRegards: ['Mr. Vijay Ahuja - Mrs. Namrata Ahuja'],
+          invitingWithPleasure: ['Mr. Vivan Mehta - Mrs. Aashita Mehta'],
+        }}
+      />
+    );
+
+    expect(screen.getByText('Our Families')).toBeInTheDocument();
+    expect(screen.getByText('Best Compliments From')).toBeInTheDocument();
+    expect(screen.getByText('Warm Regards')).toBeInTheDocument();
+    expect(screen.getByText('Inviting With Great Pleasure')).toBeInTheDocument();
+    expect(
+      screen.getByText('Mr. Dharma Dugal - Mrs. Sunita Dugal')
+    ).toBeInTheDocument();
   });
 });

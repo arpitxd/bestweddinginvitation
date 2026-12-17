@@ -14,6 +14,7 @@ import {
   AmbientParticles,
   DoorRevealSplash,
   InviteEnvelopeCard,
+  OurFamiliesSection,
   PhotoFrame,
   RsvpConfettiBurst,
   SaveTheDateCalendar,
@@ -340,6 +341,8 @@ export function TempleLotusTemplate(props: TemplateComponentProps) {
           onReset={rsvp.resetSubmission}
         />
       </div>
+
+      <OurFamiliesSection families={content.families} tone="maroon" />
 
       {/* Festive Shehnai & Dholak Finale Banner */}
       <div className="tpl-temple-lotus__finale">

@@ -18,6 +18,7 @@ describe('BuilderWorkspace organism', () => {
     };
 
     const onUpdateCouple = vi.fn();
+    const onUpdateFamilies = vi.fn();
     const onSaveNow = vi.fn();
     const onSelectStep = vi.fn();
 
@@ -53,6 +54,7 @@ describe('BuilderWorkspace organism', () => {
         onUpdateLivestream={vi.fn()}
         onToggleWhitelabel={vi.fn()}
         onUpdateCustomFooterText={vi.fn()}
+        onUpdateFamilies={onUpdateFamilies}
         onAddEvent={vi.fn()}
         onUpdateEvent={vi.fn()}
         onRemoveEvent={vi.fn()}
@@ -76,6 +78,14 @@ describe('BuilderWorkspace organism', () => {
       target: { value: 'Rohan Singhania' },
     });
     expect(onUpdateCouple).toHaveBeenCalledWith('partner1Name', 'Rohan Singhania');
+
+    fireEvent.change(screen.getByLabelText('Warm Regards'), {
+      target: { value: 'Ahuja Family\nMehta Family' },
+    });
+    expect(onUpdateFamilies).toHaveBeenCalledWith('warmRegards', [
+      'Ahuja Family',
+      'Mehta Family',
+    ]);
 
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(onSaveNow).toHaveBeenCalledTimes(1);

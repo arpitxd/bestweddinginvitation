@@ -6,6 +6,7 @@ import type {
 } from '@/hooks/useInvitationBuilder';
 import type { MediaCategory } from '@/lib/builder/mediaUpload';
 import type {
+  FamiliesConfig,
   InvitationContent,
   InvitationRecord,
   TemplateId,
@@ -60,6 +61,10 @@ export interface BuilderWorkspaceProps {
   ) => void;
   onToggleWhitelabel: (enabled: boolean) => void;
   onUpdateCustomFooterText: (text: string) => void;
+  onUpdateFamilies?: <K extends keyof FamiliesConfig>(
+    field: K,
+    lines: FamiliesConfig[K]
+  ) => void;
   onAddEvent: () => void;
   onUpdateEvent: (eventId: string, patch: Partial<WeddingEventRecord>) => void;
   onRemoveEvent: (eventId: string) => void;

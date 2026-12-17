@@ -35,3 +35,9 @@ export type {
 
 export { RsvpConfettiBurst } from './RsvpConfettiBurst';
 export type { RsvpConfettiBurstProps } from './RsvpConfettiBurst/types';
+
+export { OurFamiliesSection } from './OurFamiliesSection';
+export type {
+  OurFamiliesSectionProps,
+  OurFamiliesTone,
+} from './OurFamiliesSection/types';

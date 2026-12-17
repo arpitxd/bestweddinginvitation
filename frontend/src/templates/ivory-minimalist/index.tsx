@@ -13,6 +13,7 @@ import {
   AmbientParticles,
   EnvelopeSealSplash,
   InviteEnvelopeCard,
+  OurFamiliesSection,
   PhotoFrame,
   RsvpConfettiBurst,
   SaveTheDateCalendar,
@@ -349,6 +350,8 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
           onReset={rsvp.resetSubmission}
         />
       </div>
+
+      <OurFamiliesSection families={content.families} tone="ivory" />
 
       <ShareFooterSection
         whatsAppHref={share.whatsAppHref}

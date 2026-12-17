@@ -1361,48 +1361,82 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
           </section>
 
           {/* 9. With Love & Blessings — Our Families */}
-          <section
-            className="sv-section sv-families"
-            aria-label="Family blessings"
-          >
-            <RevealBlock disabled={skipScrollReveal} y={18}>
-              <p className="sv-kicker">With Love &amp; Blessings</p>
-              <h2 className="sv-heading">Our Families</h2>
-              <span className="sv-heart-mark" aria-hidden="true">
-                ♥
-              </span>
-            </RevealBlock>
+          {(() => {
+            const clean = (lines?: string[]) =>
+              (lines ?? []).map((line) => line.trim()).filter(Boolean);
+            const hasCustomFamilies = content.families !== undefined;
+            const bestCompliments = hasCustomFamilies
+              ? clean(content.families?.bestComplimentsFrom)
+              : [content.couple.partner2Parents, content.couple.partner1Parents].filter(Boolean);
+            const warmRegards = hasCustomFamilies
+              ? clean(content.families?.warmRegards)
+              : [
+                  `Grandparents, Aunts, Uncles & Loved Ones of the ${p2Surname} & ${p1Surname} Families`,
+                ];
+            const invitingWithPleasure = hasCustomFamilies
+              ? clean(content.families?.invitingWithPleasure)
+              : [
+                  'All Brothers, Sisters, Cousins & Dear Friends awaiting your presence',
+                ];
 
-            <div className="sv-families__groups">
-              <RevealBlock disabled={skipScrollReveal} y={16} delay={0.05}>
-                <div className="sv-families__group">
-                  <h3>Best Compliments From</h3>
-                  <p>{content.couple.partner2Parents}</p>
-                  <p>{content.couple.partner1Parents}</p>
-                </div>
-              </RevealBlock>
+            if (
+              bestCompliments.length === 0 &&
+              warmRegards.length === 0 &&
+              invitingWithPleasure.length === 0
+            ) {
+              return null;
+            }
 
-              <RevealBlock disabled={skipScrollReveal} y={16} delay={0.12}>
-                <div className="sv-families__group">
-                  <h3>Warm Regards</h3>
-                  <p>
-                    Grandparents, Aunts, Uncles &amp; Loved Ones of the{' '}
-                    {p2Surname} &amp; {p1Surname} Families
-                  </p>
-                </div>
-              </RevealBlock>
+            return (
+              <section
+                className="sv-section sv-families"
+                aria-label="Family blessings"
+              >
+                <RevealBlock disabled={skipScrollReveal} y={18}>
+                  <p className="sv-kicker">With Love &amp; Blessings</p>
+                  <h2 className="sv-heading">Our Families</h2>
+                  <span className="sv-heart-mark" aria-hidden="true">
+                    ♥
+                  </span>
+                </RevealBlock>
 
-              <RevealBlock disabled={skipScrollReveal} y={16} delay={0.18}>
-                <div className="sv-families__group">
-                  <h3>Inviting With Great Pleasure</h3>
-                  <p>
-                    All Brothers, Sisters, Cousins &amp; Dear Friends awaiting
-                    your presence
-                  </p>
+                <div className="sv-families__groups">
+                  {bestCompliments.length > 0 && (
+                    <RevealBlock disabled={skipScrollReveal} y={16} delay={0.05}>
+                      <div className="sv-families__group">
+                        <h3>Best Compliments From</h3>
+                        {bestCompliments.map((line, idx) => (
+                          <p key={`compliments-${idx}`}>{line}</p>
+                        ))}
+                      </div>
+                    </RevealBlock>
+                  )}
+
+                  {warmRegards.length > 0 && (
+                    <RevealBlock disabled={skipScrollReveal} y={16} delay={0.12}>
+                      <div className="sv-families__group">
+                        <h3>Warm Regards</h3>
+                        {warmRegards.map((line, idx) => (
+                          <p key={`regards-${idx}`}>{line}</p>
+                        ))}
+                      </div>
+                    </RevealBlock>
+                  )}
+
+                  {invitingWithPleasure.length > 0 && (
+                    <RevealBlock disabled={skipScrollReveal} y={16} delay={0.18}>
+                      <div className="sv-families__group">
+                        <h3>Inviting With Great Pleasure</h3>
+                        {invitingWithPleasure.map((line, idx) => (
+                          <p key={`inviting-${idx}`}>{line}</p>
+                        ))}
+                      </div>
+                    </RevealBlock>
+                  )}
                 </div>
-              </RevealBlock>
-            </div>
-          </section>
+              </section>
+            );
+          })()}
 
           {/* 10. Grand Floral Arch Finale + Watercolor Couple */}
           <section className="sv-finale" aria-label="Closing wedding note">

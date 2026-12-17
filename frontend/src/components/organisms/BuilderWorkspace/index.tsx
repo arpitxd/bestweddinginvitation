@@ -78,6 +78,7 @@ export function BuilderWorkspace({
   onUpdateLivestream,
   onToggleWhitelabel,
   onUpdateCustomFooterText,
+  onUpdateFamilies,
   onAddEvent,
   onUpdateEvent,
   onRemoveEvent,
@@ -344,6 +345,83 @@ export function BuilderWorkspace({
                     />
                   </label>
                 ))}
+              </div>
+
+              <div className="mt-2 flex flex-col gap-3 rounded-xl border border-[#e6ddd1] bg-[#fcfaf6] p-4">
+                <div>
+                  <h3 className="text-sm font-bold text-[#26141d]">
+                    Our Families Section (Optional)
+                  </h3>
+                  <p className="text-xs text-[#6b5a62]">
+                    Add family names (one per line) for the &ldquo;Our Families&rdquo; blessing section. Leave blank to hide.
+                  </p>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label
+                    htmlFor="families-compliments"
+                    className="text-sm font-medium text-[#36272e]"
+                  >
+                    Best Compliments From
+                  </label>
+                  <textarea
+                    id="families-compliments"
+                    rows={3}
+                    className="ui-builder__textarea"
+                    placeholder="Mr. Rajesh Kapoor - Mrs. Kavita Kapoor&#10;(Parents & Grandparents)"
+                    value={(content.families?.bestComplimentsFrom ?? []).join('\n')}
+                    onChange={(e) =>
+                      onUpdateFamilies?.(
+                        'bestComplimentsFrom',
+                        e.target.value.split('\n')
+                      )
+                    }
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label
+                    htmlFor="families-regards"
+                    className="text-sm font-medium text-[#36272e]"
+                  >
+                    Warm Regards
+                  </label>
+                  <textarea
+                    id="families-regards"
+                    rows={3}
+                    className="ui-builder__textarea"
+                    placeholder="Mr. Sanjay Deshmukh - Mrs. Anjali Deshmukh"
+                    value={(content.families?.warmRegards ?? []).join('\n')}
+                    onChange={(e) =>
+                      onUpdateFamilies?.(
+                        'warmRegards',
+                        e.target.value.split('\n')
+                      )
+                    }
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label
+                    htmlFor="families-inviting"
+                    className="text-sm font-medium text-[#36272e]"
+                  >
+                    Inviting With Great Pleasure
+                  </label>
+                  <textarea
+                    id="families-inviting"
+                    rows={3}
+                    className="ui-builder__textarea"
+                    placeholder="All Brothers, Sisters, Cousins & Dear Friends"
+                    value={(content.families?.invitingWithPleasure ?? []).join('\n')}
+                    onChange={(e) =>
+                      onUpdateFamilies?.(
+                        'invitingWithPleasure',
+                        e.target.value.split('\n')
+                      )
+                    }
+                  />
+                </div>
               </div>
             </div>
           )}

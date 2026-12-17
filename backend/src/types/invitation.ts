@@ -53,6 +53,12 @@ export interface BrandingConfig {
   customFooterText?: string; // Only applied if invitation.is_whitelabel === true
 }
 
+export interface FamiliesConfig {
+  bestComplimentsFrom?: string[];
+  warmRegards?: string[];
+  invitingWithPleasure?: string[];
+}
+
 export interface InvitationContent {
   couple: CoupleInfo;
   primaryDateIso: string; // Used for Countdown & Hero date display
@@ -62,6 +68,7 @@ export interface InvitationContent {
   galleryUrls: string[]; // Up to 10 compressed WebP URLs
   music: MusicConfig;
   branding?: BrandingConfig;
+  families?: FamiliesConfig;
 }
 
 export type WorkspaceType = 'personal' | 'agency';

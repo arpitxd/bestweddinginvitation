@@ -69,6 +69,18 @@ export const DEMO_INVITATIONS: Record<KnownTemplateId, SeededInvitationBundle> =
           enabled: true,
           trackId: 'shehnai-royal',
         },
+        families: {
+          bestComplimentsFrom: [
+            'Shri Rajesh Kapoor & Smt. Kavita Kapoor',
+            'Shri Vikram Singhania & Smt. Sunita Singhania',
+          ],
+          warmRegards: [
+            'Grandparents, Aunts, Uncles & Elders of the Kapoor & Singhania Families',
+          ],
+          invitingWithPleasure: [
+            'All Brothers, Sisters, Cousins & Dear Friends',
+          ],
+        },
       },
     },
     events: [
@@ -160,6 +172,18 @@ export const DEMO_INVITATIONS: Record<KnownTemplateId, SeededInvitationBundle> =
         branding: {
           customFooterText: 'Curated by Atelier Vows & Co.',
         },
+        families: {
+          bestComplimentsFrom: [
+            'Mr. Arvind Rao & Mrs. Nandini Rao',
+            'Mr. Rohan Malhotra & Mrs. Meenakshi Malhotra',
+          ],
+          warmRegards: [
+            'Elders & Loved Ones of the Rao & Malhotra Families',
+          ],
+          invitingWithPleasure: [
+            'Siblings, Cousins & Dear Friends',
+          ],
+        },
       },
     },
     events: [
@@ -234,6 +258,18 @@ export const DEMO_INVITATIONS: Record<KnownTemplateId, SeededInvitationBundle> =
         music: {
           enabled: true,
           trackId: 'flute-serene',
+        },
+        families: {
+          bestComplimentsFrom: [
+            'Sri Narayanan Iyer & Smt. Lakshmi Iyer',
+            'Sri Sundaram Subramanian & Smt. Padma Subramanian',
+          ],
+          warmRegards: [
+            'Elders, Aunts, Uncles & Relatives of the Iyer & Subramanian Families',
+          ],
+          invitingWithPleasure: [
+            'Brothers, Sisters & Dear Well-Wishers',
+          ],
         },
       },
     },
@@ -320,6 +356,18 @@ export const DEMO_INVITATIONS: Record<KnownTemplateId, SeededInvitationBundle> =
         music: {
           enabled: true,
           trackId: 'sunset-vows',
+        },
+        families: {
+          bestComplimentsFrom: [
+            'Mr. Harsh Oberoi - Mrs. Nandita Oberoi',
+            'Mr. Sanjay Deshmukh - Mrs. Anjali Deshmukh',
+          ],
+          warmRegards: [
+            'Grandparents, Aunts, Uncles & Loved Ones of the Oberoi & Deshmukh Families',
+          ],
+          invitingWithPleasure: [
+            'All Brothers, Sisters, Cousins & Dear Friends awaiting your presence',
+          ],
         },
       },
     },
@@ -411,6 +459,18 @@ export const DEMO_INVITATIONS: Record<KnownTemplateId, SeededInvitationBundle> =
         },
         branding: {
           customFooterText: 'Designed by Palm & Pearl Weddings',
+        },
+        families: {
+          bestComplimentsFrom: [
+            'Mr. Adrian Fernandes & Mrs. Clara Fernandes',
+            "Mr. Francis D'Souza & Mrs. Maria D'Souza",
+          ],
+          warmRegards: [
+            "Godparents, Aunts, Uncles & Extended Fernandes & D'Souza Families",
+          ],
+          invitingWithPleasure: [
+            'Siblings, Bridal Party & Dear Friends',
+          ],
         },
       },
     },
@@ -505,6 +565,18 @@ export const DEMO_INVITATIONS: Record<KnownTemplateId, SeededInvitationBundle> =
         music: {
           enabled: true,
           trackId: 'shehnai-royal',
+        },
+        families: {
+          bestComplimentsFrom: [
+            'Mr. Imtiaz Siddiqui & Mrs. Shabana Siddiqui',
+            'Mr. Tariq Qureshi & Mrs. Farhana Qureshi',
+          ],
+          warmRegards: [
+            'Elders, Aunts, Uncles & Relatives of the Siddiqui & Qureshi Families',
+          ],
+          invitingWithPleasure: [
+            'All Brothers, Sisters, Cousins & Dear Friends',
+          ],
         },
       },
     },

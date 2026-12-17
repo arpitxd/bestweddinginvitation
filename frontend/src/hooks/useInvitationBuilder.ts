@@ -10,6 +10,7 @@ import {
 import { isValidSlugFormat, sanitizeSlug } from '@/lib/builder/slug';
 import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import type {
+  FamiliesConfig,
   InvitationContent,
   InvitationRecord,
   TemplateId,
@@ -289,6 +290,19 @@ export function useInvitationBuilder({
     }));
   }, []);
 
+  const updateFamiliesField = useCallback(
+    <K extends keyof FamiliesConfig>(field: K, lines: FamiliesConfig[K]) => {
+      setContent((prev) => ({
+        ...prev,
+        families: {
+          ...prev.families,
+          [field]: lines,
+        },
+      }));
+    },
+    []
+  );
+
   const addEvent = useCallback(() => {
     setEvents((prev) => [
       ...prev,
@@ -455,6 +469,7 @@ export function useInvitationBuilder({
     updateMusicField,
     updateLivestream,
     updateCustomFooterText,
+    updateFamiliesField,
     addEvent,
     updateEvent,
     removeEvent,

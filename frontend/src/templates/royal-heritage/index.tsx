@@ -12,6 +12,7 @@ import {
   AmbientParticles,
   DoorRevealSplash,
   InviteEnvelopeCard,
+  OurFamiliesSection,
   PhotoFrame,
   RsvpConfettiBurst,
   SaveTheDateCalendar,
@@ -312,6 +313,8 @@ export function RoyalHeritageTemplate(props: TemplateComponentProps) {
           onReset={rsvp.resetSubmission}
         />
       </div>
+
+      <OurFamiliesSection families={content.families} tone="plum" />
 
       {/* Day-to-Night Starry Palace Fireworks Finale + Share */}
       <div className="tpl-royal-heritage__finale tex-night-stars">

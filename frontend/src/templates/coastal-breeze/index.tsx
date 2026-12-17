@@ -12,6 +12,7 @@ import {
   AmbientParticles,
   EnvelopeSealSplash,
   InviteEnvelopeCard,
+  OurFamiliesSection,
   PhotoFrame,
   RsvpConfettiBurst,
   SaveTheDateCalendar,
@@ -347,6 +348,8 @@ export function CoastalBreezeTemplate(props: TemplateComponentProps) {
           onReset={rsvp.resetSubmission}
         />
       </div>
+
+      <OurFamiliesSection families={content.families} tone="coastal" />
 
       {/* Coastal Champagne Footer */}
       <div className="tpl-coastal-breeze__champagne-footer">

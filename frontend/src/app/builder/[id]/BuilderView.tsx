@@ -85,6 +85,7 @@ export function BuilderView({
         onUpdateLivestream={builder.updateLivestream}
         onToggleWhitelabel={builder.setIsWhitelabel}
         onUpdateCustomFooterText={builder.updateCustomFooterText}
+        onUpdateFamilies={builder.updateFamiliesField}
         onAddEvent={builder.addEvent}
         onUpdateEvent={builder.updateEvent}
         onRemoveEvent={builder.removeEvent}
