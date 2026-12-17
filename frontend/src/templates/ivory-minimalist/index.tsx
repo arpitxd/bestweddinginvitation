@@ -351,7 +351,7 @@ export function IvoryMinimalistTemplate(props: TemplateComponentProps) {
         />
       </div>
 
-      <OurFamiliesSection families={content.families} tone="ivory" />
+      <OurFamiliesSection families={content.families} couple={content.couple} tone="ivory" />
 
       <ShareFooterSection
         whatsAppHref={share.whatsAppHref}

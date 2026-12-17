@@ -9,6 +9,7 @@ import {
 } from '@/lib/workspace/workspaceService';
 import type { AuthSessionUser } from '@/types/auth';
 import { DashboardView } from './DashboardView';
+import DashboardLoading from './loading';
 
 async function DashboardContent() {
   if (!isSupabaseConfigured()) {
@@ -24,13 +25,14 @@ async function DashboardContent() {
     redirect('/login');
   }
 
-  const { workspace: personalWorkspace } = await ensurePersonalWorkspace(
-    supabase,
-    user
-  );
-  const allWorkspaces = await fetchUserWorkspaces(supabase, user.id);
-  const workspaces =
-    allWorkspaces.length > 0 ? allWorkspaces : [personalWorkspace];
+  let workspaces = await fetchUserWorkspaces(supabase, user.id);
+  if (workspaces.length === 0) {
+    const { workspace: personalWorkspace } = await ensurePersonalWorkspace(
+      supabase,
+      user
+    );
+    workspaces = [personalWorkspace];
+  }
   const activeWorkspace = workspaces[0];
   const initialInvitations = await fetchWorkspaceInvitations(
     supabase,
@@ -65,13 +67,7 @@ async function DashboardContent() {
 export default function DashboardPage() {
   return (
     <main className="min-h-screen px-4 py-10 sm:px-6">
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-5xl rounded-2xl border border-[#eadfd1] bg-white p-8 text-center text-sm text-[#6b5a62]">
-            Loading your workspace...
-          </div>
-        }
-      >
+      <Suspense fallback={<DashboardLoading />}>
         <DashboardContent />
       </Suspense>
     </main>

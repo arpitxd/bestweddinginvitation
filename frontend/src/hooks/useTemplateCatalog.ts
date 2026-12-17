@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import {
   buildFilterSearchParams,
   countActiveFilters,
@@ -12,7 +11,6 @@ import {
   type TemplateSortOption,
   type TemplateThemeTone,
 } from '@/lib/templates/catalogFilter';
-import { createDraftInvitation } from '@/lib/workspace/workspaceService';
 import { getAllTemplates, isRegisteredTemplate } from '@/templates/registry';
 import type {
   TemplateCategory,
@@ -89,7 +87,7 @@ export function useTemplateCatalog({
   }, [activeWorkspace?.id, filterState]);
 
   const handleUseTemplate = useCallback(
-    async (templateId: TemplateId) => {
+    (templateId: TemplateId) => {
       setActionError(null);
 
       if (!isAuthenticated || !activeWorkspace) {
@@ -99,23 +97,11 @@ export function useTemplateCatalog({
       }
 
       setCreatingTemplateId(templateId);
-      try {
-        const supabase = createBrowserSupabaseClient();
-        const { invitation } = await createDraftInvitation(supabase, {
-          workspaceId: activeWorkspace.id,
-          templateId,
-          isWhitelabel: activeWorkspace.type === 'agency',
-        });
-
-        router.push(`/builder/${invitation.id}`);
-      } catch (error) {
-        setActionError(
-          error instanceof Error
-            ? error.message
-            : 'Unable to create draft invitation right now.'
-        );
-        setCreatingTemplateId(null);
-      }
+      const params = new URLSearchParams({
+        template: templateId,
+        workspaceId: activeWorkspace.id,
+      });
+      router.push(`/start?${params.toString()}`);
     },
     [activeWorkspace, isAuthenticated, router]
   );
@@ -133,12 +119,16 @@ export function useTemplateCatalog({
     }
 
     autoSelectHandledRef.current = true;
-    void handleUseTemplate(initialSelectedTemplateId);
+    const params = new URLSearchParams({
+      template: initialSelectedTemplateId,
+      workspaceId: activeWorkspace.id,
+    });
+    router.push(`/start?${params.toString()}`);
   }, [
     activeWorkspace,
-    handleUseTemplate,
     initialSelectedTemplateId,
     isAuthenticated,
+    router,
   ]);
 
   const setSearch = useCallback((search: string) => {

@@ -140,4 +140,30 @@ describe('StartBuilderView', () => {
     );
     expect(await screen.findByLabelText('Bride Name')).toBeInTheDocument();
   });
+
+  it('does not bounce to /templates when search params are cleared after URL swaps to /builder/[id]', async () => {
+    const demo = getDemoInvitationBundle('coastal-breeze');
+    mockQueryString = 'template=coastal-breeze';
+    mockGetSession.mockResolvedValue({
+      data: {
+        session: { user: { id: 'user-1', email: 'bride@example.com' } },
+      },
+    });
+    mockFetchUserWorkspaces.mockResolvedValue([PERSONAL_WORKSPACE]);
+    mockCreateDraftInvitation.mockResolvedValue({
+      invitation: { ...demo.invitation, id: 'inv-stable-789' },
+      events: demo.events,
+    });
+
+    const { rerender } = render(<StartBuilderView />);
+    expect(await screen.findByLabelText('Bride Name')).toBeInTheDocument();
+
+    // Simulate Next.js syncing history.replaceState('/builder/<id>') into useSearchParams
+    mockQueryString = '';
+    rerender(<StartBuilderView />);
+
+    expect(screen.getByLabelText('Bride Name')).toBeInTheDocument();
+    expect(mockReplace).not.toHaveBeenCalled();
+    expect(mockCreateDraftInvitation).toHaveBeenCalledTimes(1);
+  });
 });

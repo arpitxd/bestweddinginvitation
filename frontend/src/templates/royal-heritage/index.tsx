@@ -314,7 +314,7 @@ export function RoyalHeritageTemplate(props: TemplateComponentProps) {
         />
       </div>
 
-      <OurFamiliesSection families={content.families} tone="plum" />
+      <OurFamiliesSection families={content.families} couple={content.couple} tone="plum" />
 
       {/* Day-to-Night Starry Palace Fireworks Finale + Share */}
       <div className="tpl-royal-heritage__finale tex-night-stars">

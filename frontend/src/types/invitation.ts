@@ -54,6 +54,7 @@ export interface BrandingConfig {
 }
 
 export interface FamiliesConfig {
+  enabled?: boolean;
   bestComplimentsFrom?: string[];
   warmRegards?: string[];
   invitingWithPleasure?: string[];

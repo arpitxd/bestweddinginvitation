@@ -28,8 +28,16 @@ interface ReadyBuilderBundle {
 export function StartBuilderView() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const rawTemplate = searchParams.get('template')?.trim() ?? '';
-  const requestedWorkspaceId = searchParams.get('workspaceId')?.trim() || null;
+  // Freeze launch params on first render. After the draft is created we call
+  // history.replaceState('/builder/<id>'), which Next.js syncs into
+  // useSearchParams (dropping `template`). Reading live params would re-run
+  // the bootstrap with an empty template and bounce the user to /templates.
+  const [launchParams] = useState(() => ({
+    template: searchParams.get('template')?.trim() ?? '',
+    workspaceId: searchParams.get('workspaceId')?.trim() || null,
+  }));
+  const rawTemplate = launchParams.template;
+  const requestedWorkspaceId = launchParams.workspaceId;
 
   const isValidTemplate =
     Boolean(rawTemplate) && isRegisteredTemplate(rawTemplate);
@@ -40,14 +48,13 @@ export function StartBuilderView() {
   const [readyBundle, setReadyBundle] = useState<ReadyBuilderBundle | null>(
     null
   );
-  const startedKeyRef = useRef<string | null>(null);
+  const hasStartedRef = useRef(false);
 
   useEffect(() => {
-    const launchKey = `${rawTemplate}::${requestedWorkspaceId ?? ''}`;
-    if (startedKeyRef.current === launchKey) {
+    if (hasStartedRef.current) {
       return;
     }
-    startedKeyRef.current = launchKey;
+    hasStartedRef.current = true;
 
     if (!rawTemplate || !isRegisteredTemplate(rawTemplate)) {
       router.replace('/templates');

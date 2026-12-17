@@ -17,6 +17,7 @@ import { GalleryLightboxSection } from '@/components/molecules/GalleryLightboxSe
 import { ShareFooterSection } from '@/components/molecules/ShareFooterSection';
 import { buildWeddingMonthGrid } from '@/lib/invite/calendarMonth';
 import { formatEventDateTime } from '@/lib/invite/formatters';
+import { resolveFamiliesContent } from '@/lib/invite/families';
 import {
   AmbientParticles,
   RsvpConfettiBurst,
@@ -70,11 +71,6 @@ function splitHeroDate(iso: string, fallbackFormatted: string): {
   }).format(parsed);
 
   return { weekday, dayMonthYear: `${day} ${month} ${year}` };
-}
-
-function extractSurname(fullName: string): string {
-  const parts = fullName.trim().split(/\s+/);
-  return parts.length > 1 ? parts[parts.length - 1] : fullName;
 }
 
 function RevealBlock({
@@ -439,8 +435,10 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
     ? `https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`
     : null;
 
-  const p1Surname = extractSurname(content.couple.partner1Name);
-  const p2Surname = extractSurname(content.couple.partner2Name);
+  const familiesContent = resolveFamiliesContent({
+    families: content.families,
+    couple: content.couple,
+  });
   const p1First = content.couple.partner1Name.split(' ')[0] || content.couple.partner1Name;
   const p2First = content.couple.partner2Name.split(' ')[0] || content.couple.partner2Name;
 
@@ -1361,31 +1359,10 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
           </section>
 
           {/* 9. With Love & Blessings — Our Families */}
-          {(() => {
-            const clean = (lines?: string[]) =>
-              (lines ?? []).map((line) => line.trim()).filter(Boolean);
-            const hasCustomFamilies = content.families !== undefined;
-            const bestCompliments = hasCustomFamilies
-              ? clean(content.families?.bestComplimentsFrom)
-              : [content.couple.partner2Parents, content.couple.partner1Parents].filter(Boolean);
-            const warmRegards = hasCustomFamilies
-              ? clean(content.families?.warmRegards)
-              : [
-                  `Grandparents, Aunts, Uncles & Loved Ones of the ${p2Surname} & ${p1Surname} Families`,
-                ];
-            const invitingWithPleasure = hasCustomFamilies
-              ? clean(content.families?.invitingWithPleasure)
-              : [
-                  'All Brothers, Sisters, Cousins & Dear Friends awaiting your presence',
-                ];
-
-            if (
-              bestCompliments.length === 0 &&
-              warmRegards.length === 0 &&
-              invitingWithPleasure.length === 0
-            ) {
-              return null;
-            }
+          {familiesContent && (() => {
+            const bestCompliments = familiesContent.bestComplimentsFrom;
+            const warmRegards = familiesContent.warmRegards;
+            const invitingWithPleasure = familiesContent.invitingWithPleasure;
 
             return (
               <section
@@ -1395,9 +1372,11 @@ export function SunsetVowsTemplate(props: TemplateComponentProps) {
                 <RevealBlock disabled={skipScrollReveal} y={18}>
                   <p className="sv-kicker">With Love &amp; Blessings</p>
                   <h2 className="sv-heading">Our Families</h2>
-                  <span className="sv-heart-mark" aria-hidden="true">
-                    ♥
-                  </span>
+                  <div className="sv-families__divider" aria-hidden="true">
+                    <span className="sv-families__line" />
+                    <span className="sv-families__heart">♥</span>
+                    <span className="sv-families__line" />
+                  </div>
                 </RevealBlock>
 
                 <div className="sv-families__groups">

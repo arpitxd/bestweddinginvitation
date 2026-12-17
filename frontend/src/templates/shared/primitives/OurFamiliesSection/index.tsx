@@ -1,31 +1,26 @@
 'use client';
 
+import { resolveFamiliesContent } from '@/lib/invite/families';
 import type { OurFamiliesSectionProps } from './types';
-
-function cleanLines(lines: string[] | undefined): string[] {
-  return (lines ?? []).map((line) => line.trim()).filter(Boolean);
-}
 
 export function OurFamiliesSection({
   families,
+  couple,
   tone = 'ivory',
 }: OurFamiliesSectionProps) {
-  const bestCompliments = cleanLines(families?.bestComplimentsFrom);
-  const warmRegards = cleanLines(families?.warmRegards);
-  const invitingWithPleasure = cleanLines(families?.invitingWithPleasure);
+  const resolved = resolveFamiliesContent({ families, couple });
 
-  if (
-    bestCompliments.length === 0 &&
-    warmRegards.length === 0 &&
-    invitingWithPleasure.length === 0
-  ) {
+  if (!resolved) {
     return null;
   }
 
   const groups = [
-    { label: 'Best Compliments From', lines: bestCompliments },
-    { label: 'Warm Regards', lines: warmRegards },
-    { label: 'Inviting With Great Pleasure', lines: invitingWithPleasure },
+    { label: 'Best Compliments From', lines: resolved.bestComplimentsFrom },
+    { label: 'Warm Regards', lines: resolved.warmRegards },
+    {
+      label: 'Inviting With Great Pleasure',
+      lines: resolved.invitingWithPleasure,
+    },
   ].filter((group) => group.lines.length > 0);
 
   return (

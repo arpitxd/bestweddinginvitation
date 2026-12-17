@@ -349,7 +349,7 @@ export function CoastalBreezeTemplate(props: TemplateComponentProps) {
         />
       </div>
 
-      <OurFamiliesSection families={content.families} tone="coastal" />
+      <OurFamiliesSection families={content.families} couple={content.couple} tone="coastal" />
 
       {/* Coastal Champagne Footer */}
       <div className="tpl-coastal-breeze__champagne-footer">

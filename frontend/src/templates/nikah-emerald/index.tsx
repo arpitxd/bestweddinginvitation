@@ -311,7 +311,7 @@ export function NikahEmeraldTemplate(props: TemplateComponentProps) {
         />
       </div>
 
-      <OurFamiliesSection families={content.families} tone="emerald" />
+      <OurFamiliesSection families={content.families} couple={content.couple} tone="emerald" />
 
       {/* Lantern-Lit Courtyard Finale */}
       <div className="tpl-nikah-emerald__finale">

@@ -5,22 +5,11 @@ import type { Workspace } from '@/types/invitation';
 import { useTemplateCatalog } from './useTemplateCatalog';
 
 const mockPush = vi.fn();
-const mockCreateDraftInvitation = vi.fn();
-const mockCreateBrowserSupabaseClient = vi.fn(() => ({ fake: 'supabase' }));
 
 vi.mock('next/navigation', () => ({
   useRouter: () => ({
     push: mockPush,
   }),
-}));
-
-vi.mock('@/lib/supabase/client', () => ({
-  createBrowserSupabaseClient: () => mockCreateBrowserSupabaseClient(),
-}));
-
-vi.mock('@/lib/workspace/workspaceService', () => ({
-  createDraftInvitation: (...args: unknown[]) =>
-    mockCreateDraftInvitation(...args),
 }));
 
 const PERSONAL_WORKSPACE: Workspace = {
@@ -48,7 +37,7 @@ describe('useTemplateCatalog', () => {
     vi.clearAllMocks();
   });
 
-  it('redirects unauthenticated visitors to /login with ?next return URL when clicking Use Template', async () => {
+  it('redirects unauthenticated visitors to /login with ?next=/start?template=...', () => {
     const { result } = renderHook(() =>
       useTemplateCatalog({
         isAuthenticated: false,
@@ -59,21 +48,16 @@ describe('useTemplateCatalog', () => {
       })
     );
 
-    await act(async () => {
-      await result.current.handleUseTemplate('royal-heritage');
+    act(() => {
+      result.current.handleUseTemplate('royal-heritage');
     });
 
     expect(mockPush).toHaveBeenCalledWith(
       '/login?next=%2Fstart%3Ftemplate%3Droyal-heritage'
     );
-    expect(mockCreateDraftInvitation).not.toHaveBeenCalled();
   });
 
-  it('creates a draft invitation in the active workspace and navigates to /builder/[id]', async () => {
-    mockCreateDraftInvitation.mockResolvedValue({
-      invitation: { id: 'inv-draft-123' },
-    });
-
+  it('navigates immediately to /start with selected template and active workspace', () => {
     const { result } = renderHook(() =>
       useTemplateCatalog({
         isAuthenticated: true,
@@ -84,26 +68,16 @@ describe('useTemplateCatalog', () => {
       })
     );
 
-    await act(async () => {
-      await result.current.handleUseTemplate('temple-lotus');
+    act(() => {
+      result.current.handleUseTemplate('temple-lotus');
     });
 
-    expect(mockCreateDraftInvitation).toHaveBeenCalledWith(
-      { fake: 'supabase' },
-      {
-        workspaceId: AGENCY_WORKSPACE.id,
-        templateId: 'temple-lotus',
-        isWhitelabel: true,
-      }
+    expect(mockPush).toHaveBeenCalledWith(
+      `/start?template=temple-lotus&workspaceId=${AGENCY_WORKSPACE.id}`
     );
-    expect(mockPush).toHaveBeenCalledWith('/builder/inv-draft-123');
   });
 
-  it('automatically creates draft and redirects when returning post-login with ?select=<templateId>', async () => {
-    mockCreateDraftInvitation.mockResolvedValue({
-      invitation: { id: 'inv-post-login-99' },
-    });
-
+  it('immediately forwards post-login ?select=<templateId> to /start', async () => {
     renderHook(() =>
       useTemplateCatalog({
         isAuthenticated: true,
@@ -115,15 +89,9 @@ describe('useTemplateCatalog', () => {
     );
 
     await waitFor(() => {
-      expect(mockCreateDraftInvitation).toHaveBeenCalledWith(
-        { fake: 'supabase' },
-        {
-          workspaceId: PERSONAL_WORKSPACE.id,
-          templateId: 'ivory-minimalist',
-          isWhitelabel: false,
-        }
+      expect(mockPush).toHaveBeenCalledWith(
+        `/start?template=ivory-minimalist&workspaceId=${PERSONAL_WORKSPACE.id}`
       );
-      expect(mockPush).toHaveBeenCalledWith('/builder/inv-post-login-99');
     });
   });
 });

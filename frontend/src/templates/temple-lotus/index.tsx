@@ -342,7 +342,7 @@ export function TempleLotusTemplate(props: TemplateComponentProps) {
         />
       </div>
 
-      <OurFamiliesSection families={content.families} tone="maroon" />
+      <OurFamiliesSection families={content.families} couple={content.couple} tone="maroon" />
 
       {/* Festive Shehnai & Dholak Finale Banner */}
       <div className="tpl-temple-lotus__finale">

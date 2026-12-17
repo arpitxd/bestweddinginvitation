@@ -328,6 +328,17 @@ export function useInvitationBuilder({
     []
   );
 
+  const prefillSampleFamilies = useCallback(() => {
+    setContent((prev) => ({
+      ...prev,
+      families: {
+        ...prev.families,
+        enabled: true,
+        ...buildSampleFamiliesLines(prev.couple),
+      },
+    }));
+  }, []);
+
   const addEvent = useCallback(() => {
     setEvents((prev) => [
       ...prev,

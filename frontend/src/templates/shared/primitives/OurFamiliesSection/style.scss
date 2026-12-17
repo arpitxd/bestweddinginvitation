@@ -1,77 +1,80 @@
+// Editorial borderless "Our Families" section — flows directly on each template's textured canvas
 .prim-families {
-  padding: 2.5rem 1.25rem;
+  padding: 3rem 1.25rem 2.75rem;
   text-align: center;
+  background: transparent;
 
   &__inner {
-    max-width: 42rem;
+    max-width: 38rem;
     margin: 0 auto;
-    border-radius: 1.25rem;
-    padding: 2rem 1.5rem;
+    padding: 0 0.5rem;
   }
 
   &__kicker {
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.22em;
+    padding-left: 0.22em;
     text-transform: uppercase;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.4rem;
+    opacity: 0.85;
   }
 
   &__heading {
     font-family: var(--font-serif-display), Georgia, serif;
-    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
-    font-weight: 600;
-    line-height: 1.2;
+    font-size: clamp(1.85rem, 6vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
   }
 
+  // Delicate hairline rule with centered heart: — ♥ —
   &__divider {
-    margin: 0.75rem auto 1.5rem;
+    margin: 0.85rem auto 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    max-width: 14rem;
+    gap: 0.75rem;
+    max-width: 15rem;
   }
 
   &__line {
     flex: 1;
     height: 1px;
     background-color: currentColor;
-    opacity: 0.35;
+    opacity: 0.45;
   }
 
   &__heart {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     line-height: 1;
   }
 
   &__groups {
     display: flex;
     flex-direction: column;
-    gap: 1.65rem;
+    gap: 2.1rem;
   }
 
   &__group-title {
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.22em;
+    padding-left: 0.22em;
     text-transform: uppercase;
-    margin-bottom: 0.55rem;
-    opacity: 0.82;
+    margin-bottom: 0.7rem;
   }
 
   &__item {
     font-family: var(--font-editorial), Georgia, serif;
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1.03rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
   }
 
+  // Dark canvases
   &--plum {
-    .prim-families__inner {
-      border: 1px solid rgba(212, 175, 55, 0.36);
-      background-color: rgba(44, 18, 34, 0.78);
-      color: #f9f1e4;
-    }
+    color: #f6ecdc;
 
     .prim-families__kicker,
     .prim-families__heading,
@@ -84,26 +87,8 @@
     }
   }
 
-  &--ivory {
-    .prim-families__inner {
-      border: 1px solid #d9e0d7;
-      background-color: #ffffff;
-      color: #262421;
-    }
-
-    .prim-families__kicker,
-    .prim-families__heading,
-    .prim-families__divider {
-      color: #4f6354;
-    }
-  }
-
   &--maroon {
-    .prim-families__inner {
-      border: 1px solid rgba(243, 168, 51, 0.42);
-      background-color: rgba(75, 16, 25, 0.85);
-      color: #fff5e6;
-    }
+    color: #fff3e2;
 
     .prim-families__kicker,
     .prim-families__heading,
@@ -116,26 +101,8 @@
     }
   }
 
-  &--coastal {
-    .prim-families__inner {
-      border: 1px solid #dfd3c3;
-      background-color: #ffffff;
-      color: #223033;
-    }
-
-    .prim-families__kicker,
-    .prim-families__heading,
-    .prim-families__divider {
-      color: #8f6239;
-    }
-  }
-
   &--emerald {
-    .prim-families__inner {
-      border: 1px solid rgba(216, 179, 90, 0.42);
-      background-color: rgba(17, 59, 47, 0.88);
-      color: #f8f2e2;
-    }
+    color: #f6efdd;
 
     .prim-families__kicker,
     .prim-families__heading,
@@ -145,6 +112,35 @@
 
     .prim-families__group-title {
       color: #edd082;
+    }
+  }
+
+  // Light canvases
+  &--ivory {
+    color: #3a3632;
+
+    .prim-families__kicker,
+    .prim-families__heading,
+    .prim-families__divider {
+      color: #4f6354;
+    }
+
+    .prim-families__group-title {
+      color: #6b4a52;
+    }
+  }
+
+  &--coastal {
+    color: #2f3c3f;
+
+    .prim-families__kicker,
+    .prim-families__heading,
+    .prim-families__divider {
+      color: #8f6239;
+    }
+
+    .prim-families__group-title {
+      color: #6a4a3a;
     }
   }
 }

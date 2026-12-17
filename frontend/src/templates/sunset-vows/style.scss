@@ -1359,32 +1359,56 @@
     }
   }
 
-  /* 9. Our Families */
+  /* 9. Our Families — editorial hairline heart divider */
   .sv-families {
     text-align: center;
 
+    &__divider {
+      margin: 0.5rem auto 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      max-width: 13.5rem;
+      color: var(--sv-gold-deep);
+    }
+
+    &__line {
+      flex: 1;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.5;
+    }
+
+    &__heart {
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
     &__groups {
-      margin-top: 0.6rem;
+      margin-top: 0.4rem;
       display: flex;
       flex-direction: column;
-      gap: 1.4rem;
+      gap: 1.9rem;
     }
 
     &__group {
       h3 {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
         font-weight: 600;
         letter-spacing: 0.22em;
+        padding-left: 0.22em;
         text-transform: uppercase;
-        color: var(--sv-muted);
-        margin-bottom: 0.45rem;
+        color: var(--sv-maroon);
+        margin-bottom: 0.6rem;
       }
 
       p {
         font-family: var(--font-editorial), Georgia, serif;
-        font-size: 0.98rem;
-        line-height: 1.65;
+        font-size: 1.02rem;
+        line-height: 1.75;
         color: var(--sv-ink);
+        overflow-wrap: anywhere;
       }
     }
   }
