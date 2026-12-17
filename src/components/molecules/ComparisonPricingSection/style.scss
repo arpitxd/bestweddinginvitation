@@ -1,0 +1,124 @@
+.ui-landing-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+
+  &__heading-wrap {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  &__heading {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    color: #26141d;
+  }
+
+  &__steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  &__step-card {
+    border-radius: 1.25rem;
+    border: 1px solid #eadfd1;
+    background-color: #ffffff;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  &__planners {
+    border-radius: 1.75rem;
+    background: linear-gradient(135deg, #24101b, #38182a);
+    color: #fbf7f0;
+    padding: 2.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+
+    @media (min-width: 768px) {
+      padding: 3rem 2.5rem;
+    }
+  }
+
+  &__planner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+  }
+
+  &__planner-item {
+    border-radius: 1.125rem;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 1.25rem;
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+    border-radius: 1.25rem;
+    border: 1px solid #eadfd1;
+    background-color: #ffffff;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    th,
+    td {
+      padding: 0.875rem 1rem;
+      border-bottom: 1px solid #f1e9de;
+      text-align: left;
+    }
+
+    th {
+      background-color: #fcfaf6;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #26141d;
+    }
+
+    td:last-child,
+    th:last-child {
+      background-color: #fbf4e4;
+      color: #26141d;
+      font-weight: 600;
+    }
+  }
+
+  &__pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.25rem;
+  }
+
+  &__price-card {
+    border-radius: 1.5rem;
+    border: 1px solid #dfd6cb;
+    background-color: #ffffff;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+
+    &--featured {
+      border-color: #2f1422;
+      box-shadow: 0 20px 44px -22px rgba(47, 20, 34, 0.35);
+    }
+  }
+}

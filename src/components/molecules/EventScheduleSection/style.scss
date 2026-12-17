@@ -1,0 +1,95 @@
+.inv-events {
+  padding: 2rem 1.25rem;
+  max-width: 52rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__heading {
+    text-align: center;
+    font-family: var(--inv-font-display, Georgia, serif);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--inv-text, #f8efe2);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  &__card {
+    border-radius: 1.25rem;
+    border: 1px solid var(--inv-border, rgba(212, 175, 55, 0.25));
+    background-color: var(--inv-surface, #2f1424);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+
+  &__title {
+    font-family: var(--inv-font-display, Georgia, serif);
+    font-size: 1.3125rem;
+    font-weight: 600;
+    color: var(--inv-text, #f8efe2);
+  }
+
+  &__subtitle {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--inv-accent, #d4af37);
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    color: var(--inv-muted, rgba(248, 239, 226, 0.8));
+  }
+
+  &__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  &__desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--inv-muted, rgba(248, 239, 226, 0.84));
+  }
+
+  &__maps-link {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 9999px;
+    border: 1px solid var(--inv-border, rgba(212, 175, 55, 0.4));
+    background-color: var(--inv-pill-bg, rgba(212, 175, 55, 0.14));
+    color: var(--inv-accent, #d4af37);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+  }
+}

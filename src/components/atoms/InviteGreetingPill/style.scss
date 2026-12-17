@@ -1,0 +1,13 @@
+.inv-greeting-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background-color: var(--inv-pill-bg, rgba(212, 175, 55, 0.16));
+  border: 1px solid var(--inv-border, rgba(212, 175, 55, 0.4));
+  color: var(--inv-accent, #d4af37);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}

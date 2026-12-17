@@ -1,0 +1,38 @@
+.ui-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.45;
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  &__title {
+    font-weight: 600;
+    margin-bottom: 0.125rem;
+  }
+
+  &--info {
+    background-color: #f8f4ed;
+    border-color: #e4d6c0;
+    color: #4b3821;
+  }
+
+  &--success {
+    background-color: #eef9f2;
+    border-color: #bfe4cc;
+    color: #165934;
+  }
+
+  &--error {
+    background-color: #fef3f2;
+    border-color: #fecdca;
+    color: #912018;
+  }
+}

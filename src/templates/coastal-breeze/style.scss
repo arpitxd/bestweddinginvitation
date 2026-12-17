@@ -1,0 +1,294 @@
+.tpl-coastal-breeze {
+  background: linear-gradient(180deg, #f6f8f7 0%, #edf3f2 45%, #faf6f0 100%);
+
+  &__hero {
+    background: linear-gradient(180deg, #e5efee 0%, #f6f8f7 100%);
+    padding: 0 1rem 2.25rem;
+    border-bottom: 1px solid var(--inv-border);
+  }
+
+  &__edition {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__arch-stage {
+    max-width: 38rem;
+    margin: 0.5rem auto 0;
+    position: relative;
+  }
+
+  &__wood-arch {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    margin: 0 auto -1.2rem;
+  }
+
+  &__hero-card {
+    position: relative;
+    z-index: 2;
+    border-radius: 1.5rem;
+    border: 1px solid var(--inv-border);
+    background-color: #ffffff;
+    padding: 1.75rem 1.35rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    box-shadow: 0 22px 46px -26px rgba(34, 48, 51, 0.24);
+  }
+
+  &__hero-photo {
+    width: 10.75rem;
+    height: 10.75rem;
+    margin: 0.35rem auto;
+
+    .prim-photo-frame,
+    .prim-photo-frame__inner {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #5b807e;
+  }
+
+  &__names {
+    font-family:
+      var(--font-script-editorial),
+      var(--font-editorial),
+      Georgia,
+      serif;
+    font-size: clamp(2.4rem, 8.5vw, 3.55rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--inv-text);
+  }
+
+  &__date {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--inv-accent);
+  }
+
+  &__venue {
+    font-size: 0.875rem;
+    color: var(--inv-muted);
+  }
+
+  &__hashtag {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #5b807e;
+  }
+
+  &__section {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  &__couple-wrap {
+    position: relative;
+  }
+
+  &__drapes {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.75rem;
+  }
+
+  &__heading {
+    text-align: center;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--inv-text);
+    margin-bottom: 1.35rem;
+  }
+
+  &__couple-grid {
+    display: grid;
+    gap: 1.15rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__couple-card {
+    border-radius: 1.1rem;
+    border: 1px dashed var(--inv-border);
+    background-color: #ffffff;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &__avatar {
+    width: 6.5rem;
+    height: 6.5rem;
+
+    .prim-photo-frame__inner {
+      width: 6.5rem;
+      height: 6.5rem;
+    }
+  }
+
+  &__person-name {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  &__parents {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--inv-muted);
+  }
+
+  &__story {
+    margin-top: 1.15rem;
+    border-radius: 1.1rem;
+    border: 1px dashed var(--inv-border);
+    background-color: #ffffff;
+    padding: 1.35rem;
+    text-align: center;
+  }
+
+  &__story-title {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--inv-accent);
+  }
+
+  &__story-copy {
+    margin-top: 0.45rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--inv-muted);
+  }
+
+  &__travel-highlight {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 0 1.25rem 0.5rem;
+  }
+
+  &__travel-banner {
+    border-radius: 1.1rem;
+    border: 1px solid rgba(91, 128, 126, 0.35);
+    background-color: #ffffff;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  &__travel-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__travel-list {
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8125rem;
+    color: var(--inv-muted);
+  }
+
+  &__events-wrap {
+    max-width: 58rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  &__events-grid {
+    display: grid;
+    gap: 1rem;
+
+    @media (min-width: 820px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__event-card {
+    border-radius: 0.9rem;
+    border: 1px dashed rgba(143, 98, 57, 0.38);
+    background-color: #fffdfa;
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    box-shadow: 0 14px 28px -24px rgba(34, 48, 51, 0.35);
+  }
+
+  &__event-title {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--inv-text);
+  }
+
+  &__event-sub {
+    display: inline-block;
+    align-self: flex-start;
+    border-radius: 9999px;
+    background-color: var(--inv-pill-bg);
+    color: var(--inv-accent);
+    padding: 0.15rem 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &__event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--inv-muted);
+
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+  }
+
+  &__event-desc {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--inv-muted);
+  }
+
+  &__champagne-footer {
+    background: linear-gradient(180deg, transparent 0%, #efe5d8 100%);
+  }
+}

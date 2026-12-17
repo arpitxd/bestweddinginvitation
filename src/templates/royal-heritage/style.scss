@@ -1,0 +1,256 @@
+.tpl-royal-heritage {
+  &__hero {
+    background: linear-gradient(180deg, #320b1f 0%, #1b0914 100%);
+    padding: 0 1rem 2rem;
+    border-bottom: 1px solid var(--inv-border);
+  }
+
+  &__crest {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__skyline {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+    margin: 0.5rem auto -1.25rem;
+    color: var(--inv-accent);
+  }
+
+  &__hero-card {
+    position: relative;
+    z-index: 2;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.35rem;
+    border-radius: 1.5rem;
+    border: 1.5px solid var(--inv-border);
+    background: linear-gradient(180deg, rgba(44, 18, 34, 0.94), rgba(27, 9, 20, 0.96));
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    box-shadow: 0 24px 52px -24px rgba(0, 0, 0, 0.65);
+  }
+
+  &__hero-photo {
+    width: 11.5rem;
+    height: 14rem;
+    margin: 0.35rem auto;
+
+    .prim-photo-frame,
+    .prim-photo-frame__inner {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__names {
+    font-family: var(--font-script), var(--font-serif-display), Georgia, serif;
+    font-size: clamp(2.45rem, 8.5vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--inv-text);
+  }
+
+  &__date {
+    font-family: var(--font-serif-display), Georgia, serif;
+    font-size: 1rem;
+    color: var(--inv-accent);
+  }
+
+  &__venue {
+    font-size: 0.875rem;
+    color: var(--inv-muted);
+  }
+
+  &__hashtag {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--inv-accent);
+  }
+
+  &__section {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  &__heading {
+    text-align: center;
+    font-family: var(--font-serif-display), Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--inv-text);
+    margin-bottom: 1.25rem;
+  }
+
+  &__couple-grid {
+    display: grid;
+    gap: 1rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__arch-card {
+    border-radius: 50% 50% 1.25rem 1.25rem / 24% 24% 1.25rem 1.25rem;
+    border: 1.5px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    padding: 1.75rem 1.25rem 1.4rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  &__avatar {
+    width: 6.5rem;
+    height: 6.5rem;
+
+    .prim-photo-frame__inner {
+      width: 6.5rem;
+      height: 6.5rem;
+    }
+  }
+
+  &__person-name {
+    font-family: var(--font-serif-display), Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__parents {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--inv-muted);
+  }
+
+  &__story-box {
+    margin-top: 1.25rem;
+    border-radius: 1.15rem;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    padding: 1.35rem;
+    text-align: center;
+  }
+
+  &__story-title {
+    font-family: var(--font-serif-display), Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--inv-accent);
+  }
+
+  &__story-copy {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--inv-muted);
+  }
+
+  &__events-grid {
+    display: grid;
+    gap: 1.1rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__event-arch {
+    border-radius: 8rem 8rem 1.25rem 1.25rem;
+    border: 1.5px solid var(--inv-accent);
+    padding: 0.35rem;
+    background: rgba(212, 175, 55, 0.06);
+  }
+
+  &__event-inner {
+    height: 100%;
+    border-radius: 7.5rem 7.5rem 1rem 1rem;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    padding: 2rem 1.25rem 1.35rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  &__event-title {
+    font-family: var(--font-serif-display), Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--inv-accent);
+  }
+
+  &__event-sub {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--inv-text);
+  }
+
+  &__event-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--inv-muted);
+
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+  }
+
+  &__event-desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--inv-muted);
+  }
+
+  &__finale {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+    text-align: center;
+  }
+
+  &__fireworks {
+    width: 100%;
+    max-width: 42rem;
+    margin: 0 auto;
+    display: block;
+  }
+
+  &__finale-note {
+    margin-top: 0.75rem;
+    padding: 0 1.25rem;
+    font-family: var(--font-script), var(--font-serif-display), Georgia, serif;
+    font-size: 1.65rem;
+    color: #f6e3a8;
+  }
+}

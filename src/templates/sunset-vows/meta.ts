@@ -1,0 +1,31 @@
+import type { TemplateMeta } from '@/templates/shared/types';
+
+export const SUNSET_VOWS_META: TemplateMeta = {
+  id: 'sunset-vows',
+  label: 'Sunset Vows',
+  tagline: 'Warm Udaipur lakefront sunset palette with bougainvillea & Mughal arches',
+  priceInr: 3499,
+  tierLabel: 'Royal',
+  creditsRequired: 1,
+  highlightBadge: 'Destination Favorite',
+  accentHex: '#a63d4d',
+  surfaceHex: '#ffffff',
+  backgroundHex: '#fff6f0',
+  textHex: '#3a1d24',
+  isDark: false,
+  category: 'destination',
+  colorFamily: 'pastel-rose',
+  features: ['music', 'video', 'multi-event', 'livestream', 'whitelabel'],
+  tags: [
+    'udaipur',
+    'lakefront',
+    'sunset',
+    'destination',
+    'pastel',
+    'bougainvillea',
+    'romance',
+  ],
+  sortOrder: 4,
+  previewImageUrl: '/templates/sunset-vows/hero-lake-palace.webp',
+  isNew: true,
+};

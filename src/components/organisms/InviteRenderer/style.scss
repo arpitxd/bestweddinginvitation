@@ -1,0 +1,158 @@
+.invite-shell {
+  min-height: 100vh;
+  background-color: var(--inv-bg);
+  color: var(--inv-text);
+  position: relative;
+  overflow-x: hidden;
+
+  &[data-theme='royal-heritage'] {
+    --inv-bg: #1b0914;
+    --inv-surface: #2c1222;
+    --inv-border: rgba(212, 175, 55, 0.34);
+    --inv-text: #f9f1e4;
+    --inv-muted: rgba(249, 241, 228, 0.8);
+    --inv-accent: #d4af37;
+    --inv-accent-contrast: #1b0914;
+    --inv-pill-bg: rgba(212, 175, 55, 0.14);
+    --inv-input-bg: rgba(14, 4, 10, 0.45);
+    --inv-error: #fca5a5;
+    --inv-splash-glow: rgba(212, 175, 55, 0.24);
+    --inv-font-display: Georgia, 'Times New Roman', serif;
+  }
+
+  &[data-theme='ivory-minimalist'] {
+    --inv-bg: #faf7f2;
+    --inv-surface: #ffffff;
+    --inv-border: #dfd6c8;
+    --inv-text: #262421;
+    --inv-muted: #5d5850;
+    --inv-accent: #4f6354;
+    --inv-accent-contrast: #ffffff;
+    --inv-pill-bg: rgba(79, 99, 84, 0.1);
+    --inv-input-bg: #fbfaf7;
+    --inv-error: #b42318;
+    --inv-splash-glow: rgba(198, 169, 128, 0.28);
+    --inv-font-display: Georgia, 'Times New Roman', serif;
+  }
+
+  &[data-theme='temple-lotus'] {
+    --inv-bg: #350911;
+    --inv-surface: #4b1019;
+    --inv-border: rgba(227, 139, 41, 0.38);
+    --inv-text: #fff5e6;
+    --inv-muted: rgba(255, 245, 230, 0.82);
+    --inv-accent: #f3a833;
+    --inv-accent-contrast: #2b070d;
+    --inv-pill-bg: rgba(243, 168, 51, 0.16);
+    --inv-input-bg: rgba(25, 3, 7, 0.42);
+    --inv-error: #fca5a5;
+    --inv-splash-glow: rgba(243, 168, 51, 0.25);
+    --inv-font-display: Georgia, 'Times New Roman', serif;
+  }
+
+  &[data-theme='sunset-vows'] {
+    --inv-bg: #fff6f0;
+    --inv-surface: #ffffff;
+    --inv-border: rgba(180, 92, 84, 0.28);
+    --inv-text: #3a1d24;
+    --inv-muted: #6e454c;
+    --inv-accent: #a63d4d;
+    --inv-accent-contrast: #ffffff;
+    --inv-pill-bg: rgba(166, 61, 77, 0.1);
+    --inv-input-bg: #fffaf7;
+    --inv-error: #b42318;
+    --inv-splash-glow: rgba(234, 182, 118, 0.34);
+    --inv-font-display: Georgia, 'Times New Roman', serif;
+  }
+
+  &[data-theme='coastal-breeze'] {
+    --inv-bg: #f6f8f7;
+    --inv-surface: #ffffff;
+    --inv-border: rgba(91, 128, 126, 0.28);
+    --inv-text: #223033;
+    --inv-muted: #546669;
+    --inv-accent: #8f6239;
+    --inv-accent-contrast: #ffffff;
+    --inv-pill-bg: rgba(143, 98, 57, 0.1);
+    --inv-input-bg: #fbfcfc;
+    --inv-error: #b42318;
+    --inv-splash-glow: rgba(196, 164, 124, 0.28);
+    --inv-font-display: Georgia, 'Times New Roman', serif;
+  }
+
+  &[data-theme='nikah-emerald'] {
+    --inv-bg: #0b2b22;
+    --inv-surface: #113b2f;
+    --inv-border: rgba(216, 179, 90, 0.38);
+    --inv-text: #f8f2e2;
+    --inv-muted: rgba(248, 242, 226, 0.8);
+    --inv-accent: #d8b35a;
+    --inv-accent-contrast: #0b2b22;
+    --inv-pill-bg: rgba(216, 179, 90, 0.14);
+    --inv-input-bg: rgba(6, 22, 17, 0.5);
+    --inv-error: #fca5a5;
+    --inv-splash-glow: rgba(216, 179, 90, 0.24);
+    --inv-font-display: Georgia, 'Times New Roman', serif;
+  }
+
+  &__main {
+    width: 100%;
+  }
+
+  &__sound-pill {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 0.875rem;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.375rem;
+    padding: 0 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    color: var(--inv-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+
+    @media (min-width: 480px) {
+      right: 1rem;
+      bottom: 1rem;
+      font-size: 0.8125rem;
+      height: 2.5rem;
+      padding: 0 0.95rem;
+    }
+  }
+
+  &__preview-pill {
+    position: fixed;
+    left: 0.75rem;
+    bottom: 0.875rem;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 2.375rem;
+    padding: 0 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    color: var(--inv-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+
+    @media (min-width: 480px) {
+      left: 1rem;
+      bottom: 1rem;
+      height: 2.5rem;
+      padding: 0 0.9rem;
+    }
+  }
+}

@@ -1,0 +1,113 @@
+.prim-std-cal {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+
+  &__frame {
+    position: relative;
+    border-radius: 1.5rem;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    padding: 1.75rem 1.25rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 20px 44px -26px rgba(0, 0, 0, 0.38);
+  }
+
+  &--oval-pearl &__frame {
+    border-radius: 9999px 9999px 1.75rem 1.75rem;
+    box-shadow:
+      inset 0 0 0 4px color-mix(in srgb, var(--inv-accent) 16%, transparent),
+      0 20px 44px -26px rgba(0, 0, 0, 0.42);
+  }
+
+  &--arch-shehnai &__frame {
+    border-radius: 8rem 8rem 1.35rem 1.35rem;
+    padding-top: 2.35rem;
+    border: 1.5px solid var(--inv-accent);
+  }
+
+  &--deckle-floral &__frame {
+    border-radius: 1.1rem;
+    border-style: dashed;
+  }
+
+  &--minimal-grid &__frame {
+    border-radius: 1.25rem;
+  }
+
+  &__shehnai {
+    position: absolute;
+    top: 0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6.5rem;
+    height: auto;
+    color: var(--inv-accent);
+  }
+
+  &__kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__month {
+    margin-top: 0.25rem;
+    font-family: var(--font-serif-display), var(--inv-font-display), Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--inv-text);
+  }
+
+  &__grid {
+    margin-top: 1.15rem;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.3rem;
+    align-items: center;
+  }
+
+  &__weekday {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--inv-muted);
+    padding-bottom: 0.35rem;
+  }
+
+  &__cell {
+    position: relative;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--inv-text);
+
+    &--empty {
+      opacity: 0;
+    }
+
+    &--wedding {
+      font-weight: 800;
+      color: var(--inv-accent);
+    }
+  }
+
+  &__heart {
+    position: absolute;
+    width: 2.15rem;
+    height: 2.15rem;
+    color: var(--inv-accent);
+    pointer-events: none;
+  }
+
+  &__day-num {
+    position: relative;
+    z-index: 1;
+  }
+}

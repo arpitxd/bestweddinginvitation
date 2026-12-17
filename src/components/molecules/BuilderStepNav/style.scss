@@ -1,0 +1,26 @@
+.ui-builder-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.85rem;
+    border-radius: 9999px;
+    border: 1px solid #dfd6cb;
+    background-color: #ffffff;
+    color: #4a3a41;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--active {
+      background-color: #2f1422;
+      border-color: #2f1422;
+      color: #fbf7f0;
+    }
+  }
+}

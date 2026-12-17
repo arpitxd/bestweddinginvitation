@@ -1,0 +1,21 @@
+.prim-confetti {
+  position: relative;
+  width: 100%;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  overflow: visible;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+
+  &__piece {
+    position: absolute;
+    top: 0;
+    width: 0.5rem;
+    height: 0.75rem;
+    border-radius: 2px;
+  }
+}

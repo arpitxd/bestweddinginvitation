@@ -1,0 +1,19 @@
+.prim-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none !important;
+  }
+
+  &__item {
+    position: absolute;
+    top: -1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

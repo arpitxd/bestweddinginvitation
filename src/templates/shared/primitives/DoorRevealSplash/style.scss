@@ -1,0 +1,221 @@
+.prim-door-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+
+  &--royal-wood {
+    background: radial-gradient(circle at 50% 35%, #4a1932 0%, #1b0914 78%);
+    --door-panel-bg: linear-gradient(160deg, #3c172b 0%, #240c1a 100%);
+    --door-trim: #d4af37;
+    --door-card-bg: rgba(29, 10, 21, 0.94);
+    --door-text: #fbf4e6;
+    --door-seal-bg: linear-gradient(145deg, #f0cf6b 0%, #c69628 100%);
+    --door-seal-text: #1b0914;
+  }
+
+  &--teal-marigold {
+    background: radial-gradient(circle at 50% 35%, #165e5d 0%, #0a2e30 82%);
+    --door-panel-bg: linear-gradient(160deg, #134f50 0%, #092c2d 100%);
+    --door-trim: #f59e0b;
+    --door-card-bg: rgba(45, 9, 16, 0.94);
+    --door-text: #fff7ea;
+    --door-seal-bg: linear-gradient(145deg, #fbbf24 0%, #ea580c 100%);
+    --door-seal-text: #2a070d;
+  }
+
+  &--terracotta-gold {
+    background: radial-gradient(circle at 50% 35%, #9a4a35 0%, #4b1f18 82%);
+    --door-panel-bg: linear-gradient(160deg, #8b4230 0%, #512119 100%);
+    --door-trim: #eab676;
+    --door-card-bg: rgba(65, 27, 21, 0.94);
+    --door-text: #fff7ee;
+    --door-seal-bg: linear-gradient(145deg, #f5cfa0 0%, #c98f4b 100%);
+    --door-seal-text: #381611;
+  }
+
+  &--emerald-gold {
+    background: radial-gradient(circle at 50% 35%, #16513f 0%, #071e17 82%);
+    --door-panel-bg: linear-gradient(160deg, #134436 0%, #08231b 100%);
+    --door-trim: #d8b35a;
+    --door-card-bg: rgba(11, 43, 34, 0.95);
+    --door-text: #f8f2e2;
+    --door-seal-bg: linear-gradient(145deg, #edd287 0%, #b88f35 100%);
+    --door-seal-text: #0b2b22;
+  }
+
+  &__stage {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    min-height: 29rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1400px;
+  }
+
+  &__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: var(--door-panel-bg);
+    border: 1.5px solid color-mix(in srgb, var(--door-trim) 45%, transparent);
+    box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    pointer-events: none;
+
+    &--left {
+      left: 0;
+      border-radius: 1.5rem 0 0 1.5rem;
+      transform-origin: left center;
+      border-right-width: 1px;
+    }
+
+    &--right {
+      right: 0;
+      border-radius: 0 1.5rem 1.5rem 0;
+      transform-origin: right center;
+      border-left-width: 1px;
+    }
+  }
+
+  &__panel-arch {
+    flex: 1;
+    border: 1px solid color-mix(in srgb, var(--door-trim) 34%, transparent);
+    border-radius: 9999px 9999px 0.75rem 0.75rem;
+  }
+
+  &__studs {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 0.75rem;
+
+    span {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 9999px;
+      background-color: var(--door-trim);
+      opacity: 0.7;
+    }
+  }
+
+  &__garland {
+    position: absolute;
+    top: -0.25rem;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  &__medallion {
+    position: relative;
+    z-index: 4;
+    width: calc(100% - 2.25rem);
+    max-width: 24rem;
+    border-radius: 1.5rem;
+    border: 1.5px solid color-mix(in srgb, var(--door-trim) 62%, transparent);
+    background: var(--door-card-bg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: var(--door-text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+    box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+  }
+
+  &__crest {
+    color: var(--door-trim);
+    display: grid;
+    place-items: center;
+  }
+
+  &__crest-monogram {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid var(--door-trim);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif-display), Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  &__blessing {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--door-trim);
+  }
+
+  &__names {
+    font-family: var(--font-script), var(--font-serif-display), Georgia, serif;
+    font-size: clamp(2.15rem, 8vw, 2.95rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--door-text);
+  }
+
+  &__amp {
+    font-family: var(--font-serif-display), Georgia, serif;
+    font-size: 0.68em;
+    color: var(--door-trim);
+  }
+
+  &__date {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.86;
+  }
+
+  &__seal-btn {
+    margin-top: 0.35rem;
+    border-radius: 9999px;
+    padding: 0.25rem;
+    background: var(--door-seal-bg);
+    box-shadow:
+      0 10px 26px -6px rgba(0, 0, 0, 0.55),
+      0 0 0 4px color-mix(in srgb, var(--door-trim) 22%, transparent);
+    cursor: pointer;
+  }
+
+  &__seal-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 11.25rem;
+    height: 2.85rem;
+    padding: 0 1.4rem;
+    border-radius: 9999px;
+    border: 1px dashed rgba(27, 9, 20, 0.38);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--door-seal-text);
+  }
+
+  &__audio-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    opacity: 0.8;
+  }
+}

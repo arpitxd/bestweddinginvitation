@@ -1,0 +1,715 @@
+'use client';
+/* eslint-disable @next/next/no-img-element */
+
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  ArrowDown,
+  ArrowUp,
+  Check,
+  Copy,
+  ExternalLink,
+  Plus,
+  Rocket,
+  Save,
+  Trash2,
+  Upload,
+  X,
+} from 'lucide-react';
+import { AlertBanner } from '@/components/atoms/AlertBanner';
+import { Button } from '@/components/atoms/Button';
+import { Input } from '@/components/atoms/Input';
+import { BuilderPreviewPane } from '@/components/molecules/BuilderPreviewPane';
+import { BuilderStepNav } from '@/components/molecules/BuilderStepNav';
+import { getAllTemplates } from '@/templates/registry';
+import type { MusicTrackId } from '@/types/invitation';
+import type { BuilderWorkspaceProps } from './types';
+
+function toDateTimeLocalValue(iso: string): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(
+    d.getHours()
+  )}:${pad(d.getMinutes())}`;
+}
+
+export function BuilderWorkspace({
+  invitation,
+  workspace,
+  step,
+  previewDevice,
+  slug,
+  slugStatus,
+  templateId,
+  isWhitelabel,
+  content,
+  events,
+  saveStatus,
+  saveError,
+  uploadingTarget,
+  uploadError,
+  copiedPreview,
+  publishNotice,
+  onSelectStep,
+  onChangeDevice,
+  onSelectTemplate,
+  onSlugChange,
+  onSaveNow,
+  onCopyPreviewLink,
+  onPublishClick,
+  onUnpublishClick,
+  onUpdateCouple,
+  onUpdatePrimaryDate,
+  onUpdateStory,
+  onUpdateVenue,
+  onUpdateMusic,
+  onUpdateLivestream,
+  onToggleWhitelabel,
+  onUpdateCustomFooterText,
+  onAddEvent,
+  onUpdateEvent,
+  onRemoveEvent,
+  onMoveEvent,
+  onUploadSinglePhoto,
+  onUploadGalleryPhotos,
+  onRemoveGalleryPhoto,
+}: BuilderWorkspaceProps) {
+  const presets = getAllTemplates().map((entry) => entry.meta);
+
+  const slugHelper =
+    slugStatus === 'checking'
+      ? 'Checking slug availability...'
+      : slugStatus === 'available'
+        ? `Public link: /i/${slug}`
+        : undefined;
+
+  const slugError =
+    slugStatus === 'taken'
+      ? 'This URL slug is already taken.'
+      : slugStatus === 'invalid'
+        ? 'Use 3-60 lowercase letters, numbers, or hyphens.'
+        : null;
+
+  return (
+    <div className="ui-builder">
+      <header className="ui-builder__topbar">
+        <div className="ui-builder__topbar-left">
+          <Link href="/dashboard" className="ui-builder__back-link">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Dashboard</span>
+          </Link>
+          <span className="text-xs text-[#8b7b82]">|</span>
+          <span className="text-sm font-semibold text-[#524048]">
+            {workspace.name}
+          </span>
+          <span className="ui-builder__save-status" role="status">
+            {saveStatus === 'saving'
+              ? 'Saving...'
+              : saveStatus === 'saved'
+                ? 'All changes saved'
+                : saveStatus === 'error'
+                  ? 'Save issue'
+                  : 'Draft ready'}
+          </span>
+        </div>
+
+        <div className="ui-builder__topbar-right">
+          <Button
+            variant="outline"
+            size="sm"
+            isLoading={saveStatus === 'saving'}
+            leftIcon={<Save className="h-4 w-4" />}
+            onClick={onSaveNow}
+          >
+            Save
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            leftIcon={
+              copiedPreview ? (
+                <Check className="h-4 w-4" />
+              ) : (
+                <Copy className="h-4 w-4" />
+              )
+            }
+            onClick={onCopyPreviewLink}
+          >
+            {copiedPreview ? 'Copied' : 'Copy Preview Link'}
+          </Button>
+
+          <Link
+            href={`/preview/${invitation.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#dfd6cb] bg-white px-3.5 text-sm font-semibold text-[#26141d] hover:bg-[#faf6f0]"
+          >
+            <span>Open Preview</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+
+          {invitation.status === 'published' ? (
+            <>
+              <Link
+                href={`/i/${slug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#166534] px-3.5 text-sm font-semibold text-white hover:bg-[#14532d]"
+              >
+                <span>Live Invite</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              {onUnpublishClick && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={onUnpublishClick}
+                >
+                  Unpublish
+                </Button>
+              )}
+            </>
+          ) : (
+            <Button
+              variant="primary"
+              size="sm"
+              leftIcon={<Rocket className="h-4 w-4" />}
+              onClick={onPublishClick}
+            >
+              Publish
+            </Button>
+          )}
+        </div>
+      </header>
+
+      <div className="ui-builder__split">
+        <section className="ui-builder__editor" aria-label="Invitation wizard">
+          {saveError && <AlertBanner tone="error" message={saveError} />}
+          {uploadError && <AlertBanner tone="error" message={uploadError} />}
+          {publishNotice && <AlertBanner tone="info" message={publishNotice} />}
+
+          <BuilderStepNav activeStep={step} onSelectStep={onSelectStep} />
+
+          {step === 1 && (
+            <div className="ui-builder__panel">
+              <h2 className="ui-builder__panel-title">1. Template &amp; URL Slug</h2>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                {presets.map((preset) => {
+                  const active = templateId === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onSelectTemplate(preset.id)}
+                      className={`rounded-xl border p-3 text-left transition ${
+                        active
+                          ? 'border-[#2f1422] bg-[#faf6f0] ring-2 ring-[#2f1422]/20'
+                          : 'border-[#dfd6cb] bg-white'
+                      }`}
+                    >
+                      <div
+                        className="mb-2 h-8 rounded-lg"
+                        style={{ backgroundColor: preset.backgroundHex }}
+                      />
+                      <div className="flex items-center justify-between gap-1">
+                        <p className="text-sm font-bold text-[#26141d]">
+                          {preset.label}
+                        </p>
+                        <span className="text-xs font-bold text-[#7d5320]">
+                          ₹{preset.priceInr.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#6b5a62]">
+                        {preset.tierLabel} · {preset.tagline}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <Input
+                id="builder-slug"
+                label="Custom Invitation URL Slug"
+                value={slug}
+                error={slugError}
+                helperText={slugHelper}
+                onChange={(e) => onSlugChange(e.target.value)}
+              />
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="ui-builder__panel">
+              <h2 className="ui-builder__panel-title">
+                2. Couple, Parents &amp; Photos
+              </h2>
+
+              <Input
+                id="primary-date"
+                type="datetime-local"
+                label="Primary Wedding Date & Time (Countdown)"
+                value={toDateTimeLocalValue(content.primaryDateIso)}
+                onChange={(e) => {
+                  const next = e.target.value
+                    ? new Date(e.target.value).toISOString()
+                    : content.primaryDateIso;
+                  onUpdatePrimaryDate(next);
+                }}
+              />
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Input
+                  id="partner1-name"
+                  label="Partner 1 Name"
+                  value={content.couple.partner1Name}
+                  onChange={(e) => onUpdateCouple('partner1Name', e.target.value)}
+                />
+                <Input
+                  id="partner2-name"
+                  label="Partner 2 Name"
+                  value={content.couple.partner2Name}
+                  onChange={(e) => onUpdateCouple('partner2Name', e.target.value)}
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Input
+                  id="partner1-parents"
+                  label="Partner 1 Parents"
+                  value={content.couple.partner1Parents}
+                  onChange={(e) =>
+                    onUpdateCouple('partner1Parents', e.target.value)
+                  }
+                />
+                <Input
+                  id="partner2-parents"
+                  label="Partner 2 Parents"
+                  value={content.couple.partner2Parents}
+                  onChange={(e) =>
+                    onUpdateCouple('partner2Parents', e.target.value)
+                  }
+                />
+              </div>
+
+              <Input
+                id="couple-hashtag"
+                label="Wedding Hashtag"
+                value={content.couple.hashtag ?? ''}
+                placeholder="#AaravKiMeera"
+                onChange={(e) => onUpdateCouple('hashtag', e.target.value)}
+              />
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                {(
+                  [
+                    ['hero', 'Hero Cover Photo'],
+                    ['partner1', 'Partner 1 Photo'],
+                    ['partner2', 'Partner 2 Photo'],
+                  ] as const
+                ).map(([category, label]) => (
+                  <label
+                    key={category}
+                    className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#c8b9a7] bg-[#fcfaf6] p-3 text-center text-xs font-semibold text-[#4a3a41] hover:border-[#9a6b2f]"
+                  >
+                    <Upload className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {uploadingTarget === category
+                        ? 'Compressing...'
+                        : label}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="sr-only"
+                      disabled={uploadingTarget !== null}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) onUploadSinglePhoto(category, file);
+                      }}
+                    />
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="ui-builder__panel">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="ui-builder__panel-title">
+                  3. Wedding Events ({events.length})
+                </h2>
+                <Button
+                  size="sm"
+                  leftIcon={<Plus className="h-4 w-4" />}
+                  onClick={onAddEvent}
+                >
+                  Add Event
+                </Button>
+              </div>
+
+              {events.map((evt, idx) => (
+                <div key={evt.id} className="ui-builder__event-card">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#7d5320]">
+                      Event {idx + 1}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        aria-label={`Move ${evt.title} up`}
+                        disabled={idx === 0}
+                        onClick={() => onMoveEvent(evt.id, 'up')}
+                        className="rounded-lg border border-[#dfd6cb] bg-white p-1.5 disabled:opacity-40"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Move ${evt.title} down`}
+                        disabled={idx === events.length - 1}
+                        onClick={() => onMoveEvent(evt.id, 'down')}
+                        className="rounded-lg border border-[#dfd6cb] bg-white p-1.5 disabled:opacity-40"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Delete ${evt.title}`}
+                        onClick={() => onRemoveEvent(evt.id)}
+                        className="rounded-lg border border-[#fecdca] bg-white p-1.5 text-[#b42318]"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Input
+                      id={`evt-title-${evt.id}`}
+                      label="Event Title"
+                      value={evt.title}
+                      onChange={(e) =>
+                        onUpdateEvent(evt.id, { title: e.target.value })
+                      }
+                    />
+                    <Input
+                      id={`evt-subtitle-${evt.id}`}
+                      label="Subtitle"
+                      value={evt.subtitle ?? ''}
+                      onChange={(e) =>
+                        onUpdateEvent(evt.id, { subtitle: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Input
+                      id={`evt-time-${evt.id}`}
+                      type="datetime-local"
+                      label="Start Date & Time"
+                      value={toDateTimeLocalValue(evt.start_time)}
+                      onChange={(e) => {
+                        if (!e.target.value) return;
+                        onUpdateEvent(evt.id, {
+                          start_time: new Date(e.target.value).toISOString(),
+                        });
+                      }}
+                    />
+                    <Input
+                      id={`evt-venue-${evt.id}`}
+                      label="Venue Name"
+                      value={evt.venue_name}
+                      onChange={(e) =>
+                        onUpdateEvent(evt.id, { venue_name: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Input
+                      id={`evt-address-${evt.id}`}
+                      label="Venue Address"
+                      value={evt.venue_address ?? ''}
+                      onChange={(e) =>
+                        onUpdateEvent(evt.id, { venue_address: e.target.value })
+                      }
+                    />
+                    <Input
+                      id={`evt-maps-${evt.id}`}
+                      label="Google Maps URL"
+                      value={evt.maps_url ?? ''}
+                      onChange={(e) =>
+                        onUpdateEvent(evt.id, { maps_url: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <label
+                      htmlFor={`evt-desc-${evt.id}`}
+                      className="text-sm font-medium text-[#36272e]"
+                    >
+                      Description
+                    </label>
+                    <textarea
+                      id={`evt-desc-${evt.id}`}
+                      rows={2}
+                      className="ui-builder__textarea"
+                      value={evt.description ?? ''}
+                      onChange={(e) =>
+                        onUpdateEvent(evt.id, { description: e.target.value })
+                      }
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="ui-builder__panel">
+              <h2 className="ui-builder__panel-title">
+                4. Story, Video &amp; 10-Photo Gallery
+              </h2>
+
+              <Input
+                id="story-headline"
+                label="Story Headline"
+                value={content.story.headline}
+                onChange={(e) => onUpdateStory('headline', e.target.value)}
+              />
+
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="story-message"
+                  className="text-sm font-medium text-[#36272e]"
+                >
+                  Story Message
+                </label>
+                <textarea
+                  id="story-message"
+                  rows={4}
+                  className="ui-builder__textarea"
+                  value={content.story.message}
+                  onChange={(e) => onUpdateStory('message', e.target.value)}
+                />
+              </div>
+
+              <Input
+                id="story-youtube"
+                label="YouTube or Vimeo Story URL (Optional)"
+                value={content.story.youtubeUrl ?? ''}
+                placeholder="https://www.youtube.com/watch?v=..."
+                onChange={(e) => onUpdateStory('youtubeUrl', e.target.value)}
+              />
+
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-semibold text-[#36272e]">
+                    Photo Gallery ({content.galleryUrls.length} / 10)
+                  </span>
+
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#2f1422] px-3.5 py-2 text-xs font-semibold text-[#fbf7f0]">
+                    <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>
+                      {uploadingTarget === 'gallery'
+                        ? 'Compressing WebP...'
+                        : 'Upload Photos'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="sr-only"
+                      disabled={
+                        uploadingTarget !== null ||
+                        content.galleryUrls.length >= 10
+                      }
+                      onChange={(e) => {
+                        if (e.target.files?.length) {
+                          onUploadGalleryPhotos(e.target.files);
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+
+                <div className="ui-builder__gallery-grid">
+                  {content.galleryUrls.map((url, idx) => (
+                    <div key={`${url}-${idx}`} className="ui-builder__gallery-item">
+                      <img
+                        src={url}
+                        alt={`Gallery item ${idx + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remove gallery photo ${idx + 1}`}
+                        onClick={() => onRemoveGalleryPhoto(idx)}
+                        className="ui-builder__gallery-remove"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {step === 5 && (
+            <div className="ui-builder__panel">
+              <h2 className="ui-builder__panel-title">
+                5. Venue Guide, Music, Livestream &amp; Branding
+              </h2>
+
+              <Input
+                id="main-venue"
+                label="Main Venue Name"
+                value={content.venueGuide.mainVenueName}
+                onChange={(e) => onUpdateVenue('mainVenueName', e.target.value)}
+              />
+
+              <Input
+                id="main-address"
+                label="Main Venue Address"
+                value={content.venueGuide.address}
+                onChange={(e) => onUpdateVenue('address', e.target.value)}
+              />
+
+              <Input
+                id="main-maps"
+                label="Main Venue Google Maps URL"
+                value={content.venueGuide.mapsUrl}
+                onChange={(e) => onUpdateVenue('mapsUrl', e.target.value)}
+              />
+
+              <div className="flex flex-col gap-1">
+                <label
+                  htmlFor="travel-notes"
+                  className="text-sm font-medium text-[#36272e]"
+                >
+                  Travel &amp; Dress Code Notes (one per line)
+                </label>
+                <textarea
+                  id="travel-notes"
+                  rows={4}
+                  className="ui-builder__textarea"
+                  value={content.venueGuide.travelNotes.join('\n')}
+                  onChange={(e) =>
+                    onUpdateVenue(
+                      'travelNotes',
+                      e.target.value
+                        .split('\n')
+                        .map((line) => line.trim())
+                        .filter(Boolean)
+                    )
+                  }
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="music-track"
+                    className="text-sm font-medium text-[#36272e]"
+                  >
+                    Celebration Music Track
+                  </label>
+                  <select
+                    id="music-track"
+                    className="ui-builder__select"
+                    value={content.music.trackId}
+                    onChange={(e) => {
+                      const trackId = e.target.value as MusicTrackId;
+                      onUpdateMusic('trackId', trackId);
+                      onUpdateMusic('enabled', trackId !== 'none');
+                    }}
+                  >
+                    <option value="sunset-vows">Sunset Vows (Mangal Rang)</option>
+                    <option value="shehnai-royal">Shehnai Royal</option>
+                    <option value="acoustic-love">Acoustic Love</option>
+                    <option value="flute-serene">Flute Serene</option>
+                    <option value="none">No Music</option>
+                  </select>
+                </div>
+
+                <label className="flex items-center gap-2.5 self-end pb-2 text-sm font-medium text-[#36272e]">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(content.livestream?.enabled)}
+                    onChange={(e) =>
+                      onUpdateLivestream({ enabled: e.target.checked })
+                    }
+                  />
+                  <span>Enable Ceremony Livestream Section</span>
+                </label>
+              </div>
+
+              {content.livestream?.enabled && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Input
+                    id="livestream-url"
+                    label="Livestream URL"
+                    value={content.livestream.url ?? ''}
+                    onChange={(e) =>
+                      onUpdateLivestream({ url: e.target.value })
+                    }
+                  />
+                  <Input
+                    id="livestream-note"
+                    label="Livestream Note"
+                    value={content.livestream.note ?? ''}
+                    onChange={(e) =>
+                      onUpdateLivestream({ note: e.target.value })
+                    }
+                  />
+                </div>
+              )}
+
+              {(workspace.type === 'agency' || isWhitelabel) && (
+                <div className="rounded-xl border border-[#e6ddd1] bg-[#fcfaf6] p-4 flex flex-col gap-3">
+                  <label className="flex items-center gap-2 text-sm font-semibold text-[#26141d]">
+                    <input
+                      type="checkbox"
+                      checked={isWhitelabel}
+                      onChange={(e) => onToggleWhitelabel(e.target.checked)}
+                    />
+                    <span>Enable White-Label Agency Footer</span>
+                  </label>
+
+                  {isWhitelabel && (
+                    <Input
+                      id="custom-footer"
+                      label="Custom Footer Text"
+                      placeholder={
+                        workspace.agency_brand_name
+                          ? `Curated by ${workspace.agency_brand_name}`
+                          : 'Curated by Your Agency'
+                      }
+                      value={content.branding?.customFooterText ?? ''}
+                      onChange={(e) => onUpdateCustomFooterText(e.target.value)}
+                    />
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        <BuilderPreviewPane
+          invitation={invitation}
+          events={events}
+          previewDevice={previewDevice}
+          onChangeDevice={onChangeDevice}
+        />
+      </div>
+    </div>
+  );
+}

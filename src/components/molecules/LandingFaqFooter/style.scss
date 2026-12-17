@@ -1,0 +1,62 @@
+.ui-landing-faq {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__item {
+    border-radius: 1.125rem;
+    border: 1px solid #e6ddd1;
+    background-color: #ffffff;
+    overflow: hidden;
+  }
+
+  &__trigger {
+    width: 100%;
+    padding: 1.125rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: left;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #26141d;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  &__answer {
+    padding: 0 1.25rem 1.125rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #5d4b53;
+  }
+}
+
+.ui-landing-footer {
+  border-top: 1px solid #eadfd1;
+  background-color: #f4ede3;
+  padding: 2.5rem 1.25rem;
+
+  &__inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+    color: #5d4b53;
+  }
+}

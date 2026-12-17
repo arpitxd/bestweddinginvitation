@@ -1,0 +1,92 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  DoorRevealSplash,
+  EnvelopeSealSplash,
+  InviteEnvelopeCard,
+  PhotoFrame,
+  RsvpConfettiBurst,
+} from './index';
+
+describe('Luxury Template Primitives', () => {
+  it('DoorRevealSplash displays blessing, guest personalization, and calls onOpen', () => {
+    const onOpen = vi.fn();
+    render(
+      <DoorRevealSplash
+        doorStyle="royal-wood"
+        crestIcon="ganesha"
+        blessingText="|| Shree Ganeshay Namah ||"
+        partner1Name="Aarav"
+        partner2Name="Meera"
+        formattedDate="12 Dec 2026"
+        guestName="Anjali Mehta"
+        hasMusic
+        onOpen={onOpen}
+      />
+    );
+
+    expect(screen.getByText('|| Shree Ganeshay Namah ||')).toBeInTheDocument();
+    expect(screen.getByText('Warmly inviting Anjali Mehta')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Invitation' }));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it('EnvelopeSealSplash renders editorial seal button and triggers onOpen', () => {
+    const onOpen = vi.fn();
+    render(
+      <EnvelopeSealSplash
+        envelopeTone="sage-botanical"
+        sealText="Together With Our Families"
+        partner1Name="Kabir"
+        partner2Name="Ananya"
+        formattedDate="20 Jan 2027"
+        guestName={null}
+        hasMusic={false}
+        onOpen={onOpen}
+      />
+    );
+
+    expect(screen.getByText('Together With Our Families')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Invitation' }));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
+
+  it('InviteEnvelopeCard toggles envelope letter state and renders pinned Polaroid', () => {
+    render(
+      <InviteEnvelopeCard
+        tone="sage-linen"
+        coupleNames="Kabir & Ananya"
+        formattedDate="20 Jan 2027"
+        venueName="Sunder Nursery"
+        heroPhotoUrl="https://example.com/hero.jpg"
+      />
+    );
+
+    expect(screen.getByAltText('Kabir & Ananya keepsake portrait')).toBeInTheDocument();
+    const toggle = screen.getByRole('button', { name: 'Tuck Card Into Envelope' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+    fireEvent.click(toggle);
+    expect(
+      screen.getByRole('button', { name: 'Pull Invitation Card' })
+    ).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('PhotoFrame renders shaped portrait container and RsvpConfettiBurst renders when active', () => {
+    const { container } = render(
+      <>
+        <PhotoFrame
+          src="https://example.com/couple.jpg"
+          alt="Couple"
+          shape="mughal-arch"
+          caption="Couple Portrait"
+        />
+        <RsvpConfettiBurst active palette={['#d4af37', '#4f6354']} />
+      </>
+    );
+
+    expect(container.querySelector('.prim-photo-frame--mughal-arch')).toBeInTheDocument();
+    expect(screen.getByText('Couple Portrait')).toBeInTheDocument();
+    expect(container.querySelectorAll('.prim-confetti__piece').length).toBeGreaterThan(0);
+  });
+});

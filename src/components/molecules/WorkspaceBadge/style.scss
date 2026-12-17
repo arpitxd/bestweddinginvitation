@@ -1,0 +1,49 @@
+.ui-workspace-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #e6ddd1;
+  background-color: #ffffff;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 8px 24px -16px rgba(47, 20, 34, 0.25);
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background-color: #f7efe2;
+    color: #7d5320;
+  }
+
+  &__name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #26141d;
+  }
+
+  &__type {
+    font-size: 0.8125rem;
+    color: #706067;
+    text-transform: capitalize;
+  }
+
+  &__credits {
+    border-radius: 9999px;
+    background-color: #f4efe8;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #543d25;
+  }
+}

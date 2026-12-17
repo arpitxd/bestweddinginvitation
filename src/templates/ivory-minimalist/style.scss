@@ -1,0 +1,292 @@
+.tpl-ivory-minimalist {
+  &__monogram {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 0.9rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__hero {
+    padding-bottom: 1.5rem;
+  }
+
+  &__bleed-wrap {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  &__bleed-img {
+    width: 100%;
+    height: clamp(15rem, 42vw, 24rem);
+    object-fit: cover;
+    border-radius: 1.5rem;
+    display: block;
+    box-shadow: 0 22px 46px -26px rgba(38, 36, 33, 0.35);
+  }
+
+  &__hero-card-outer {
+    position: relative;
+    z-index: 2;
+    max-width: 34rem;
+    margin: -3.25rem auto 0;
+    padding: 0.35rem;
+    border-radius: 1.35rem;
+    background-color: #ffffff;
+    border: 1px solid var(--inv-border);
+    box-shadow: 0 22px 48px -24px rgba(38, 36, 33, 0.28);
+
+    @media (max-width: 600px) {
+      margin: -2.25rem 1rem 0;
+    }
+  }
+
+  &__hero-card-inner {
+    border-radius: 1.05rem;
+    border: 1px solid var(--inv-border);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  &__botanical {
+    width: 6.5rem;
+    height: auto;
+    color: var(--inv-accent);
+  }
+
+  &__kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__names {
+    font-family:
+      var(--font-script-editorial),
+      var(--font-editorial),
+      Georgia,
+      serif;
+    font-size: clamp(2.35rem, 8vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.12;
+    color: var(--inv-text);
+  }
+
+  &__date {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--inv-muted);
+  }
+
+  &__hashtag {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--inv-accent);
+  }
+
+  &__hero-countdown {
+    margin-top: 0.75rem;
+    width: 100%;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--inv-border);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  &__countdown-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__countdown-val {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--inv-text);
+    line-height: 1.1;
+  }
+
+  &__countdown-lbl {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--inv-accent);
+  }
+
+  &__section {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  &__heading {
+    text-align: center;
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--inv-text);
+    margin-bottom: 1.35rem;
+  }
+
+  &__couple-grid {
+    display: grid;
+    gap: 1.25rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__couple-card {
+    border-radius: 1.25rem;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  &__blob-photo {
+    width: 7.5rem;
+    height: 7.5rem;
+
+    .prim-photo-frame__inner {
+      width: 7.5rem;
+      height: 7.5rem;
+    }
+  }
+
+  &__person-name {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  &__parents {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--inv-muted);
+  }
+
+  &__story {
+    margin-top: 1.25rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  &__story-title {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--inv-accent);
+  }
+
+  &__story-copy {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--inv-muted);
+  }
+
+  &__timeline {
+    position: relative;
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.72rem;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      width: 2px;
+      background-color: color-mix(in srgb, var(--inv-accent) 32%, transparent);
+    }
+  }
+
+  &__timeline-item {
+    position: relative;
+  }
+
+  &__timeline-node {
+    position: absolute;
+    left: -1.98rem;
+    top: 1.15rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background-color: var(--inv-surface);
+    border: 1.5px solid var(--inv-accent);
+    color: var(--inv-accent);
+    display: grid;
+    place-items: center;
+  }
+
+  &__timeline-card {
+    border-radius: 1.15rem;
+    border: 1px solid var(--inv-border);
+    background-color: var(--inv-surface);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  &__event-title {
+    font-family: var(--font-editorial), Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  &__event-tag {
+    border-radius: 9999px;
+    background-color: var(--inv-pill-bg);
+    color: var(--inv-accent);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__event-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--inv-muted);
+
+    > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+  }
+
+  &__event-desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--inv-muted);
+  }
+}
