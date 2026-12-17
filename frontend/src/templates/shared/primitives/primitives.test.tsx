@@ -111,4 +111,32 @@ describe('Luxury Template Primitives', () => {
       screen.getByText('Mr. Dharma Dugal - Mrs. Sunita Dugal')
     ).toBeInTheDocument();
   });
+
+  it('OurFamiliesSection falls back to couple parent defaults when families is missing, and hides when disabled', () => {
+    const couple = {
+      partner1Name: 'Aarav Singhania',
+      partner1Parents: 'Son of Vikram & Sunita Singhania',
+      partner2Name: 'Meera Kapoor',
+      partner2Parents: 'Daughter of Rajesh & Kavita Kapoor',
+    };
+
+    const { rerender } = render(
+      <OurFamiliesSection tone="ivory" couple={couple} />
+    );
+
+    expect(screen.getByText('Our Families')).toBeInTheDocument();
+    expect(screen.getByText('Rajesh & Kavita Kapoor')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Kapoor & Singhania Families/)
+    ).toBeInTheDocument();
+
+    rerender(
+      <OurFamiliesSection
+        tone="ivory"
+        couple={couple}
+        families={{ enabled: false }}
+      />
+    );
+    expect(screen.queryByText('Our Families')).not.toBeInTheDocument();
+  });
 });

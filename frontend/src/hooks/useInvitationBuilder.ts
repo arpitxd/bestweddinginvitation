@@ -8,6 +8,7 @@ import {
   type MediaCategory,
 } from '@/lib/builder/mediaUpload';
 import { isValidSlugFormat, sanitizeSlug } from '@/lib/builder/slug';
+import { buildSampleFamiliesLines } from '@/lib/invite/families';
 import { createBrowserSupabaseClient } from '@/lib/supabase/client';
 import type {
   FamiliesConfig,
@@ -507,6 +508,7 @@ export function useInvitationBuilder({
     updateLivestream,
     updateCustomFooterText,
     updateFamiliesField,
+    prefillSampleFamilies,
     addEvent,
     updateEvent,
     removeEvent,

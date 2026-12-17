@@ -66,6 +66,7 @@ export interface BuilderWorkspaceProps {
     field: K,
     lines: FamiliesConfig[K]
   ) => void;
+  onPrefillFamilies?: () => void;
   onAddEvent: () => void;
   onUpdateEvent: (eventId: string, patch: Partial<WeddingEventRecord>) => void;
   onRemoveEvent: (eventId: string) => void;

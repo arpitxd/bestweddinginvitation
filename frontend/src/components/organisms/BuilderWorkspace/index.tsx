@@ -25,6 +25,7 @@ import { Input } from '@/components/atoms/Input';
 import { BuilderPreviewPane } from '@/components/molecules/BuilderPreviewPane';
 import { BuilderStepNav } from '@/components/molecules/BuilderStepNav';
 import { getAllTemplates, getTemplateEntry } from '@/templates/registry';
+import { resolveFamiliesContent } from '@/lib/invite/families';
 import type { BuilderStep } from '@/hooks/useInvitationBuilder';
 import type { MusicTrackId } from '@/types/invitation';
 import type { BuilderWorkspaceProps } from './types';
@@ -82,6 +83,7 @@ export function BuilderWorkspace({
   onToggleWhitelabel,
   onUpdateCustomFooterText,
   onUpdateFamilies,
+  onPrefillFamilies,
   onAddEvent,
   onUpdateEvent,
   onRemoveEvent,
@@ -96,6 +98,13 @@ export function BuilderWorkspace({
   const [slugLockModalIntent, setSlugLockModalIntent] = useState<
     'lock' | 'publish' | null
   >(null);
+
+  const isFamiliesEnabled = content.families?.enabled !== false;
+  const familiesResolved = resolveFamiliesContent({
+    families: content.families,
+    couple: content.couple,
+  });
+  const isFamiliesUsingDefaults = Boolean(familiesResolved?.isUsingDefaults);
 
   const isSlugLocked =
     Boolean(content.slugLocked) || invitation.status === 'published';
@@ -368,15 +377,47 @@ export function BuilderWorkspace({
               </div>
 
               <div className="mt-2 flex flex-col gap-3 rounded-xl border border-[#e6ddd1] bg-[#fcfaf6] p-4">
-                <div>
-                  <h3 className="text-sm font-bold text-[#26141d]">
-                    Our Families Section (Optional)
-                  </h3>
-                  <p className="text-xs text-[#6b5a62]">
-                    Add family names (one per line) for the &ldquo;Our Families&rdquo; blessing section. Leave blank to hide.
-                  </p>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#26141d]">
+                      Our Families &amp; Blessings
+                    </h3>
+                    <p className="text-xs text-[#6b5a62]">
+                      Family credits shown in the &ldquo;Our Families&rdquo; section. Add one name per line.
+                    </p>
+                  </div>
+
+                  <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#36272e]">
+                    <input
+                      type="checkbox"
+                      checked={isFamiliesEnabled}
+                      onChange={(e) =>
+                        onUpdateFamilies?.('enabled', e.target.checked)
+                      }
+                    />
+                    <span>Show Our Families Section on Invitation</span>
+                  </label>
                 </div>
 
+                {isFamiliesEnabled && isFamiliesUsingDefaults && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed border-[#dccbb5] bg-white px-3 py-2.5">
+                    <p className="text-xs text-[#6b5a62]">
+                      Currently showing default family blessings from parent details. Add custom names below to personalize&mdash;or pre-fill sample names.
+                    </p>
+                    {onPrefillFamilies && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={onPrefillFamilies}
+                      >
+                        Pre-fill Sample Names
+                      </Button>
+                    )}
+                  </div>
+                )}
+
+                {isFamiliesEnabled && (
+                <>
                 <div className="flex flex-col gap-1">
                   <label
                     htmlFor="families-compliments"
@@ -442,6 +483,8 @@ export function BuilderWorkspace({
                     }
                   />
                 </div>
+                </>
+                )}
               </div>
             </div>
           )}
