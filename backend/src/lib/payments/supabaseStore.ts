@@ -156,6 +156,27 @@ export function createSupabaseCheckoutStore(
         .select('*')
         .single();
 
+      // Fallback if DB still has legacy invitations_plan_tier_check constraint (001_init.sql)
+      if (
+        error &&
+        (error.message?.includes('invitations_plan_tier_check') ||
+          error.code === '23514')
+      ) {
+        const { data: fallbackData, error: fallbackError } = await db
+          .from('invitations')
+          .update({
+            status: 'published',
+            plan_tier: 'signature',
+          })
+          .eq('id', invitationId)
+          .select('*')
+          .single();
+
+        if (!fallbackError && fallbackData) {
+          return fallbackData as InvitationRecord;
+        }
+      }
+
       if (error || !data) {
         throw new Error(error?.message ?? 'Failed to publish invitation.');
       }

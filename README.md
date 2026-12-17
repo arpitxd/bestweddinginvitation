@@ -65,6 +65,7 @@ Open your Supabase Dashboard → **SQL Editor**, and run the migration files in 
 2. `supabase/migrations/002_storage_bucket.sql`
 3. `supabase/migrations/003_credit_rpc.sql`
 4. `supabase/migrations/003_flexible_templates.sql`
+5. `supabase/migrations/004_flexible_plan_tier.sql`
 
 ### 4. Configure Supabase Auth (Google + Email Magic Link)
 

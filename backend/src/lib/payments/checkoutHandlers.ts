@@ -271,12 +271,25 @@ export async function handleVerifyCheckout(
   const { order, workspace } = found;
 
   if (order.status === 'paid') {
-    const existingInvite = order.invitation_id
+    let existingInvite = order.invitation_id
       ? await deps.store.getInvitationForWorkspace(
           order.invitation_id,
           workspace.id
         )
       : null;
+
+    if (existingInvite && existingInvite.status !== 'published') {
+      const recoveryPricing = resolveOrderPricing(
+        order.order_type,
+        existingInvite.template_id
+      );
+      if (recoveryPricing.planTier) {
+        existingInvite = await deps.store.publishInvitation(
+          existingInvite.id,
+          recoveryPricing.planTier
+        );
+      }
+    }
 
     return {
       status: 200,

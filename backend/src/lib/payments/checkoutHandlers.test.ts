@@ -264,6 +264,43 @@ describe('checkoutHandlers', () => {
       { store: makeStore(), isMockPayments: false, keySecret: 'secret' }
     );
     expect(badSigRes.status).toBe(400);
+
+    const paidSingleOrder: OrderRecord = {
+      ...paidOrder,
+      order_type: 'single_template',
+      amount_inr: 3499,
+    };
+    const draftInvite = makeSampleInvitation('sunset-vows');
+    const publishSpy = vi.fn(async (_id, planTier) => ({
+      ...draftInvite,
+      status: 'published' as const,
+      plan_tier: planTier,
+    }));
+    const recovered = await handleVerifyCheckout(
+      'user-1',
+      { orderId: 'ord-1', mockApproved: true },
+      {
+        store: makeStore({
+          getOrderByIdForOwner: async () => ({
+            order: paidSingleOrder,
+            workspace: {
+              id: draftInvite.workspace_id,
+              owner_id: 'user-1',
+              type: 'personal',
+              name: 'Personal',
+              agency_brand_name: null,
+              credits_balance: 0,
+              created_at: '2026-12-01T00:00:00Z',
+            },
+          }),
+          getInvitationForWorkspace: async () => draftInvite,
+          publishInvitation: publishSpy,
+        }),
+        isMockPayments: true,
+      }
+    );
+    expect(recovered.status).toBe(200);
+    expect(publishSpy).toHaveBeenCalledWith(draftInvite.id, 'royal');
   });
 
   it('handles atomic credit publishing and rejects when balance is 0', async () => {
