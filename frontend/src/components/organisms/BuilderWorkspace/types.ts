@@ -36,6 +36,7 @@ export interface BuilderWorkspaceProps {
   onSelectTemplate: (templateId: TemplateId) => void;
   onSlugChange: (value: string) => void;
   onSaveNow: () => void;
+  onConfirmSlugLock?: () => void;
   onCopyPreviewLink: () => void;
   onPublishClick: () => void;
   onUnpublishClick?: () => void;

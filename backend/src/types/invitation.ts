@@ -69,6 +69,7 @@ export interface InvitationContent {
   music: MusicConfig;
   branding?: BrandingConfig;
   families?: FamiliesConfig;
+  slugLocked?: boolean;
 }
 
 export type WorkspaceType = 'personal' | 'agency';

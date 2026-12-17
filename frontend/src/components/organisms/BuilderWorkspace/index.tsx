@@ -1,6 +1,7 @@
 'use client';
 /* eslint-disable @next/next/no-img-element */
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -10,6 +11,7 @@ import {
   Check,
   Copy,
   ExternalLink,
+  Lock,
   Plus,
   Rocket,
   Save,
@@ -67,6 +69,7 @@ export function BuilderWorkspace({
   onSelectTemplate,
   onSlugChange,
   onSaveNow,
+  onConfirmSlugLock,
   onCopyPreviewLink,
   onPublishClick,
   onUnpublishClick,
@@ -88,20 +91,48 @@ export function BuilderWorkspace({
   onRemoveGalleryPhoto,
 }: BuilderWorkspaceProps) {
   const presets = getAllTemplates().map((entry) => entry.meta);
+  const [pendingNextStep, setPendingNextStep] = useState<BuilderStep | null>(
+    null
+  );
 
-  const slugHelper =
-    slugStatus === 'checking'
+  const isSlugLocked =
+    Boolean(content.slugLocked) || invitation.status === 'published';
+
+  const slugHelper = isSlugLocked
+    ? `Your invitation URL (/i/${slug}) is locked and cannot be changed.`
+    : slugStatus === 'checking'
       ? 'Checking slug availability...'
       : slugStatus === 'available'
-        ? `Public link: /i/${slug}`
-        : undefined;
+        ? `Public link: /i/${slug} · Choose carefully—once confirmed, the URL slug cannot be changed later.`
+        : 'Choose carefully—once confirmed, the URL slug cannot be changed later.';
 
-  const slugError =
-    slugStatus === 'taken'
+  const slugError = isSlugLocked
+    ? null
+    : slugStatus === 'taken'
       ? 'This URL slug is already taken.'
       : slugStatus === 'invalid'
         ? 'Use 3-60 lowercase letters, numbers, or hyphens.'
         : null;
+
+  const handleNavigateStep = (targetStep: BuilderStep, shouldSave = false) => {
+    if (step === 1 && targetStep !== 1 && !isSlugLocked) {
+      if (
+        slugStatus === 'taken' ||
+        slugStatus === 'invalid' ||
+        !slug.trim()
+      ) {
+        onSaveNow();
+        return;
+      }
+      setPendingNextStep(targetStep);
+      return;
+    }
+
+    if (shouldSave) {
+      onSaveNow();
+    }
+    onSelectStep(targetStep);
+  };
 
   return (
     <div className="ui-builder">
@@ -202,7 +233,10 @@ export function BuilderWorkspace({
           {uploadError && <AlertBanner tone="error" message={uploadError} />}
           {publishNotice && <AlertBanner tone="info" message={publishNotice} />}
 
-          <BuilderStepNav activeStep={step} onSelectStep={onSelectStep} />
+          <BuilderStepNav
+            activeStep={step}
+            onSelectStep={(nextStep) => handleNavigateStep(nextStep)}
+          />
 
           {step === 1 && (
             <div className="ui-builder__panel">
@@ -243,14 +277,35 @@ export function BuilderWorkspace({
                 })}
               </div>
 
-              <Input
-                id="builder-slug"
-                label="Custom Invitation URL Slug"
-                value={slug}
-                error={slugError}
-                helperText={slugHelper}
-                onChange={(e) => onSlugChange(e.target.value)}
-              />
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#7d5320]">
+                    Invitation Link
+                  </span>
+                  {isSlugLocked && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#dfd6cb] bg-[#f7f4f0] px-2.5 py-0.5 text-xs font-semibold text-[#524048]">
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                      <span>Locked</span>
+                    </span>
+                  )}
+                </div>
+
+                <Input
+                  id="builder-slug"
+                  label="Custom Invitation URL Slug"
+                  value={slug}
+                  disabled={isSlugLocked}
+                  readOnly={isSlugLocked}
+                  leftIcon={
+                    isSlugLocked ? (
+                      <Lock className="h-4 w-4" aria-hidden="true" />
+                    ) : undefined
+                  }
+                  error={slugError}
+                  helperText={slugHelper}
+                  onChange={(e) => onSlugChange(e.target.value)}
+                />
+              </div>
             </div>
           )}
 
@@ -810,10 +865,9 @@ export function BuilderWorkspace({
                   variant="primary"
                   size="md"
                   rightIcon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => {
-                    onSaveNow();
-                    onSelectStep((step + 1) as BuilderStep);
-                  }}
+                  onClick={() =>
+                    handleNavigateStep((step + 1) as BuilderStep, true)
+                  }
                 >
                   {`Save & Continue to ${NEXT_STEP_LABELS[(step + 1) as BuilderStep]}`}
                 </Button>
@@ -851,6 +905,64 @@ export function BuilderWorkspace({
           onChangeDevice={onChangeDevice}
         />
       </div>
+
+      {pendingNextStep !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1b0914]/60 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="slug-lock-dialog-title"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-[#eadfd1] bg-white p-6 shadow-2xl">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#faf6f0] text-[#7d5320]">
+                <Lock className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col gap-2">
+                <h3
+                  id="slug-lock-dialog-title"
+                  className="text-lg font-bold text-[#26141d]"
+                >
+                  Confirm Your Invitation URL Slug
+                </h3>
+                <p className="text-sm leading-relaxed text-[#524048]">
+                  Your invitation link will be permanently set to{' '}
+                  <strong className="font-semibold text-[#26141d]">
+                    /i/{slug}
+                  </strong>
+                  . Once confirmed, the URL slug cannot be changed later.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setPendingNextStep(null)}
+              >
+                Edit Slug
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  const target = pendingNextStep;
+                  setPendingNextStep(null);
+                  if (onConfirmSlugLock) {
+                    onConfirmSlugLock();
+                  } else {
+                    onSaveNow();
+                  }
+                  onSelectStep(target);
+                }}
+              >
+                Confirm &amp; Continue
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -74,6 +74,7 @@ export function BuilderView({
         onSelectTemplate={builder.setTemplateId}
         onSlugChange={builder.handleSlugChange}
         onSaveNow={() => void builder.saveNow()}
+        onConfirmSlugLock={() => void builder.confirmSlugLock()}
         onCopyPreviewLink={() => void builder.copyPreviewLink()}
         onPublishClick={checkout.openModal}
         onUnpublishClick={() => void checkout.unpublishInvitation()}

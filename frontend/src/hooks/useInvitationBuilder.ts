@@ -172,8 +172,15 @@ export function useInvitationBuilder({
     };
   }, [content, events, isWhitelabel, persistDraft, slug, templateId]);
 
+  const isSlugLocked =
+    Boolean(content.slugLocked) || invitationStatus === 'published';
+
   const handleSlugChange = useCallback(
     (rawValue: string) => {
+      if (isSlugLocked) {
+        return;
+      }
+
       const cleaned = sanitizeSlug(rawValue);
       setSlugState(cleaned);
       if (!isValidSlugFormat(cleaned)) {
@@ -191,7 +198,7 @@ export function useInvitationBuilder({
           setSlugStatus('idle');
         });
     },
-    [initialInvitation.id]
+    [initialInvitation.id, isSlugLocked]
   );
 
   const saveNow = useCallback(async (): Promise<boolean> => {
@@ -199,6 +206,24 @@ export function useInvitationBuilder({
       window.clearTimeout(autoSaveTimerRef.current);
     }
     return persistDraft({ slug, templateId, isWhitelabel, content, events });
+  }, [content, events, isWhitelabel, persistDraft, slug, templateId]);
+
+  const confirmSlugLock = useCallback(async (): Promise<boolean> => {
+    if (autoSaveTimerRef.current) {
+      window.clearTimeout(autoSaveTimerRef.current);
+    }
+    const nextContent: InvitationContent = {
+      ...content,
+      slugLocked: true,
+    };
+    setContent(nextContent);
+    return persistDraft({
+      slug,
+      templateId,
+      isWhitelabel,
+      content: nextContent,
+      events,
+    });
   }, [content, events, isWhitelabel, persistDraft, slug, templateId]);
 
   const applyInvitationStatus = useCallback(
@@ -461,6 +486,7 @@ export function useInvitationBuilder({
     setIsWhitelabel,
     handleSlugChange,
     saveNow,
+    confirmSlugLock,
     applyInvitationStatus,
     updateCoupleField,
     updatePrimaryDateIso,
