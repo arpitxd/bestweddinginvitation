@@ -129,18 +129,18 @@ export function TemplateCatalogCard({
             href={`/demo/${template.id}?to=Rahul%20Sharma`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#dfd6cb] bg-white px-3 text-sm font-semibold text-[#26141d] hover:bg-[#faf6f0]"
+            className="ui-catalog-card__demo-btn"
           >
             <span>Live Demo</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           </Link>
 
           <Button
-            size="md"
-            className="flex-1"
+            size="sm"
+            className="ui-catalog-card__use-btn"
             isLoading={isCreating}
             disabled={isDisabled}
-            rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+            rightIcon={<ArrowRight className="h-3.5 w-3.5 shrink-0" />}
             onClick={() => onUseTemplate(template.id)}
           >
             Use Template

@@ -11,6 +11,11 @@
   cursor: pointer;
   border: 1px solid transparent;
   user-select: none;
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+  }
 
   &:focus-visible {
     outline: 2px solid #9a6b2f;

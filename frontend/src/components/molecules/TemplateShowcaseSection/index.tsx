@@ -61,21 +61,21 @@ export function TemplateShowcaseSection({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-2">
+                <div className="flex items-center gap-2 pt-2">
                   <Link
                     href={demoHref}
-                    className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#dfd6cb] bg-white px-3 text-sm font-semibold text-[#26141d] hover:bg-[#faf6f0]"
+                    className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#dfd6cb] bg-white px-3 text-[13px] font-semibold text-[#26141d] hover:bg-[#faf6f0]"
                   >
                     <span>Live Demo</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </Link>
 
                   <Link
                     href={`/templates?select=${encodeURIComponent(item.id)}`}
-                    className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2f1422] px-3 text-sm font-semibold text-[#fbf7f0] hover:bg-[#411d30]"
+                    className="inline-flex h-10 flex-[1.15] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#2f1422] px-3 text-[13px] font-semibold text-[#fbf7f0] hover:bg-[#411d30]"
                   >
                     <span>Use Template</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
